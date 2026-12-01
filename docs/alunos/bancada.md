@@ -89,6 +89,7 @@ Não edite o PDF: envie o arquivo como a bancada gerou. Se nem todos os passos p
 
 Além do seu PDF, o professor roda a mesma bancada contra o **código do seu repositório no GitHub**, na tag `etapa-final`. Por isso:
 
+- deixe o repositório **público** ou adicione o professor (`eduwinner`) como colaborador. Sem acesso, o repositório não pode ser clonado e a entrega fica sem avaliação;
 - crie e envie a tag `etapa-final` no commit da versão final (`git tag -a etapa-final -m "versão final"` e `git push origin etapa-final`);
 - o `docker compose up -d --build` precisa subir a API e o banco **sem passo manual**, num computador que só tem o seu repositório clonado (nada de `.env` que só existe na sua máquina);
 - a API precisa responder na porta 8090, como pede o Mapa.
