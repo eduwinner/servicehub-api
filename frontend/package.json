@@ -8,7 +8,8 @@
     "bancada": "node serve.mjs",
     "teste": "playwright test --project=rapido",
     "aovivo": "playwright test --project=aovivo",
-    "relatorio": "playwright show-report"
+    "relatorio": "playwright show-report",
+    "avaliar": "node avaliar.mjs equipes.csv"
   },
   "devDependencies": {
     "@playwright/test": "1.61.1"

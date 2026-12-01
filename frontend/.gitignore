@@ -1,3 +1,6 @@
 node_modules/
 test-results/
 playwright-report/
+# avaliação em lote: repositórios clonados, resultados e a lista de alunos ficam fora do Git
+avaliacao/
+equipes.csv

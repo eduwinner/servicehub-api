@@ -12,7 +12,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const file = normalize(join(root, path === '/' ? 'index.html' : path));
-  if (!file.startsWith(root) || /node_modules|e2e|test-results|playwright-report/.test(file)) {
+  if (!file.startsWith(root) || /node_modules|e2e|test-results|playwright-report|avaliacao/.test(file)) {
     res.writeHead(404).end();
     return;
   }

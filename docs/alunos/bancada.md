@@ -84,6 +84,16 @@ O PDF traz o seu nome, a URL da API, a data e a hora da execução, o resultado 
 
 Não edite o PDF: envie o arquivo como a bancada gerou. Se nem todos os passos passarem, envie mesmo assim, porque o que funcionou também é avaliado.
 
+## Como o professor confere
+
+Além do seu PDF, o professor roda a mesma bancada contra o **código do seu repositório no GitHub**, na tag `etapa-final`. Por isso:
+
+- crie e envie a tag `etapa-final` no commit da versão final (`git tag -a etapa-final -m "versão final"` e `git push origin etapa-final`);
+- o `docker compose up -d --build` precisa subir a API e o banco **sem passo manual**, num computador que só tem o seu repositório clonado (nada de `.env` que só existe na sua máquina);
+- a API precisa responder na porta 8090, como pede o Mapa.
+
+Se o resultado da execução do professor for diferente do seu PDF, vale o da execução do professor.
+
 ## Problemas comuns
 
 | O que aparece | Causa provável | O que fazer |

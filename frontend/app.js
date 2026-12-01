@@ -470,6 +470,14 @@ function buildPrintReport() {
       h('tbody', {}, rows)),
     h('h2', {}, 'Identificação da API testada (resposta de GET /api/v1/info)'),
     h('pre', {}, infoText),
+    h('h2', {}, 'Respostas de erro da API (passos 13 a 15)'),
+    ...['no-token', 'client-forbidden', 'invalid-transition'].map((sid) => {
+      const r = results.get(sid);
+      const n = STEPS.findIndex((s) => s.id === sid) + 1;
+      const body = !r || !r.response ? '(não executado)'
+        : r.response.json != null ? JSON.stringify(r.response.json, null, 2) : (r.response.text || '(sem corpo)');
+      return h('div', { class: 'pr-error' }, h('p', { class: 'pr-error-title' }, `${n}. ${STEPS[n - 1].title}`), h('pre', {}, body));
+    }),
     h('h2', {}, 'Usuários criados nesta execução (conferíveis no banco da API)'),
     h('dl', {},
       h('dt', {}, 'Prestador'), h('dd', { class: 'mono' }, `${ctx.providerEmail || '—'}${id('providerId')}`),

@@ -305,6 +305,8 @@ p { margin: 0; }
   .print-report .mono, .print-report pre { font-family: var(--mono); font-size: 0.85rem; }
   .print-report pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; padding: 0.5rem; border: 1px solid #bbb; border-radius: 4px; }
   .print-report .pr-fail { font-weight: 700; }
+  .print-report .pr-error { break-inside: avoid; margin-bottom: 0.5rem; }
+  .print-report .pr-error-title { margin: 0 0 0.2rem; font-weight: 600; }
   .print-report .pr-foot { margin-top: 1rem; color: #444; font-size: 0.85rem; }
 }
 

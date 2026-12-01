@@ -51,6 +51,42 @@ No Git Bash ou Linux: `API_URL=http://localhost:8090 EQUIPE="Grupo 3" npm run ao
 
 Cada passo vira uma etapa no relatório do Playwright; quando algo falha, a etapa traz anexada a requisição, a resposta e o motivo (por exemplo, "Esperado 201, recebido 400" ou "o erro deveria vir como application/problem+json").
 
+## Avaliação em lote dos repositórios (professor)
+
+Roda a bancada contra o **código do GitHub** de cada equipe, não contra a máquina do aluno. Assim a nota não depende de um PDF que o aluno poderia ter gerado com outra API.
+
+1. Crie `frontend/equipes.csv` (fica fora do Git), uma linha por equipe, no formato de `equipes.exemplo.csv`:
+
+   ```text
+   equipe;repositorio;ref
+   Grupo 1 - Ana e Pedro;https://github.com/usuario/servicehub-grupo1.git;etapa-final
+   ```
+
+   `ref` é a tag ou o branch; vazio = `etapa-final`.
+2. Com o Docker Desktop aberto e o Playwright instalado (`npm install`), rode `npm run avaliar`.
+
+Para cada equipe, o script:
+- clona o repositório na ref; se a tag não existir, usa o branch padrão e anota;
+- sobe o compose da equipe com outro nome de projeto, sem `container_name` e com só a API publicada em `127.0.0.1:18090`, para não colidir com outros containers da máquina;
+- espera o `GET /api/v1/info` responder, roda a bancada e derruba tudo, inclusive volumes.
+
+Os resultados ficam em `frontend/avaliacao/`:
+- `resultados.csv`: uma linha por equipe, com commit, aprovados, resumo, impressão digital e observações;
+- uma pasta por equipe, com `relatorio-bancada.pdf`, `resultado.json`, os logs do compose e o relatório do Playwright.
+
+Opções:
+- `--porta 18090`: outra porta local.
+- `--copiar-env`: copia o `.env.example` quando a equipe não versionou valores padrão. O Mapa pede que o compose suba sem passo manual, então a cópia fica anotada nas observações.
+- `--referencia arquivo.txt`: lista de hashes dos `.java` da referência. Por padrão, o script usa `docs/ensino/gabaritos/impressao-digital-referencia.txt`, que é ignorado pelo Git e não vai para o repositório público.
+
+**Impressão digital.** A coluna `impressao_digital` conta quantos `.java` da equipe são idênticos aos da referência. A comparação ignora pacote, imports, comentários e formatação, e deixa de fora os arquivos pequenos. Cada pasta de equipe traz a lista dos arquivos iguais em `impressao-digital.txt`. Gere ou atualize a lista de hashes no projeto de referência com:
+
+```bash
+node avaliar.mjs --gerar-referencia ../src
+```
+
+Não se compara o texto das mensagens de erro, porque o Mapa e as apostilas mostram as mesmas mensagens e daria falso positivo. Mesmo assim, o PDF traz o corpo das respostas de erro (passos 13 a 15), para conferência manual.
+
 ## Como os dados de teste são gerados
 
 Cada execução cria um prestador e um cliente novos com e-mails únicos (`prestador.<marca-de-tempo>@bancada.servicehub`), senha `Senha123`. Por isso o ciclo pode ser repetido quantas vezes for preciso contra o mesmo banco.

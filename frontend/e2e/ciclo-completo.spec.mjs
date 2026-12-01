@@ -1,9 +1,13 @@
 // Ciclo completo do ServiceHub dirigido pela bancada: cada passo vira um test.step no relatório,
 // então o professor vê exatamente onde a API da equipe deixou de cumprir o contrato.
 import { test, expect } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 
 const API_URL = process.env.API_URL || 'http://localhost:8090';
 const EQUIPE = process.env.EQUIPE || '';
+// pasta onde gravar relatorio-bancada.pdf e resultado.json (usada pelo avaliar.mjs)
+const SAIDA_DIR = process.env.SAIDA_DIR || '';
 
 test('ciclo completo do contrato ServiceHub', async ({ page }, testInfo) => {
   const ritmo = testInfo.project.metadata.ritmo;
@@ -52,10 +56,26 @@ test('ciclo completo do contrato ServiceHub', async ({ page }, testInfo) => {
     // headless: anexa o PDF de verdade ao relatório do Playwright (page.pdf não existe com janela)
     if (testInfo.project.use.headless !== false) {
       await page.emulateMedia({ media: 'print' });
-      await testInfo.attach('relatorio-bancada.pdf', { body: await page.pdf({ format: 'A4' }), contentType: 'application/pdf' });
+      const pdf = await page.pdf({ format: 'A4' });
       await page.emulateMedia({ media: 'screen' });
+      await testInfo.attach('relatorio-bancada.pdf', { body: pdf, contentType: 'application/pdf' });
+      if (SAIDA_DIR) await writeFile(join(SAIDA_DIR, 'relatorio-bancada.pdf'), pdf);
     }
   });
+
+  // avaliar.mjs lê este arquivo para montar a planilha de resultados
+  if (SAIDA_DIR) {
+    const resultado = await page.evaluate(() => ({
+      resumo: document.querySelector('#summary').textContent,
+      passos: STEPS.map((s, i) => {
+        const r = results.get(s.id);
+        return { n: i + 1, titulo: s.title, ok: r ? r.ok : null, status: r && r.response ? r.response.status : null,
+          motivo: r && !r.ok ? r.message : null, corpo: r && r.response ? r.response.text : null };
+      }),
+      usuarios: { prestador: ctx.providerEmail, cliente: ctx.clientEmail },
+    }));
+    await writeFile(join(SAIDA_DIR, 'resultado.json'), JSON.stringify(resultado, null, 2));
+  }
 
   await test.step('resultado', async () => {
     await expect(page.getByTestId('summary')).toContainText('contrato atendido');
