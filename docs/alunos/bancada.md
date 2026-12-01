@@ -1,0 +1,97 @@
+# Bancada de testes: como rodar e enviar o print
+
+A bancada é a mesma ferramenta que o professor usaria na apresentação. Ela roda o ciclo completo do Mapa de Construção contra a **sua** API, em 15 passos:
+
+| Grupo | Passos |
+|---|---|
+| Conexão | 1. API no ar (`GET /api/v1/info`) |
+| Cadastro e login | 2 a 5. Cadastrar prestador e cliente, login de cada um |
+| Ciclo do serviço | 6 a 12. Prestador publica serviço, cliente contrata (PENDING), prestador aceita, inicia e conclui, cliente avalia, avaliações públicas |
+| Segurança e erros | 13 a 15. Sem token = 401, cliente publicando serviço = 403, ordem concluída voltando a PENDING = 409, todos em ProblemDetail |
+
+Você vai rodar a bancada no seu computador e enviar um print do resultado no AVA.
+
+## O que você precisa
+
+- **Git**, para baixar a bancada (ou baixe o ZIP pelo GitHub, ver passo 2).
+- **Node.js 18 ou superior**. Para conferir, rode `node -v` no terminal. Se não tiver, instale a versão LTS em [nodejs.org](https://nodejs.org).
+- **Docker Desktop** aberto, para subir a sua API.
+- A sua API com **CORS liberado para `http://localhost:5173`**. É uma exigência do Mapa: sem isso, o navegador bloqueia as chamadas da bancada.
+
+## Passo a passo
+
+### 1. Suba a sua API
+
+Na pasta do **seu** projeto:
+
+```bash
+docker compose up -d --build
+```
+
+Espere os containers subirem e abra `http://localhost:8090/api/v1/info` no navegador. Se aparecer o JSON de informações da API, pode seguir.
+
+### 2. Baixe a bancada
+
+Em outra pasta (fora do seu projeto):
+
+```bash
+git clone https://github.com/eduwinner/servicehub-api.git
+```
+
+Sem Git: abra [github.com/eduwinner/servicehub-api](https://github.com/eduwinner/servicehub-api), clique em **Code › Download ZIP** e descompacte. Você só vai usar a pasta `frontend`.
+
+### 3. Inicie a bancada
+
+```bash
+cd servicehub-api/frontend
+node serve.mjs
+```
+
+Deve aparecer `Bancada ServiceHub em http://localhost:5173`. Não precisa de `npm install`. Deixe esse terminal aberto enquanto usa a bancada; para encerrar, aperte `Ctrl+C`.
+
+### 4. Abra a bancada no navegador
+
+Acesse **http://localhost:5173** e preencha o topo da página:
+
+| Campo | O que colocar |
+|---|---|
+| Equipe ou aluno | Seu **nome completo** e o nome da equipe |
+| URL da API | `http://localhost:8090` (troque só se a sua API usa outra porta) |
+| Ritmo | **Rápido** |
+
+### 5. Rode o ciclo
+
+Clique em **Executar ciclo completo** e espere terminar. Cada passo fica verde (aprovado) ou vermelho (falhou).
+
+O resultado esperado, acima da lista de passos, é:
+
+> **15 de 15 aprovados · contrato atendido**
+
+Se algum passo falhar:
+
+1. Clique no passo vermelho. O painel da direita mostra a requisição que a bancada enviou, a resposta da sua API e o motivo da falha (por exemplo, "Esperado 201, recebido 400").
+2. Corrija a API, suba de novo (`docker compose up -d --build`) e clique em **Reiniciar**.
+3. Rode o ciclo outra vez. Cada execução cria usuários novos, então pode repetir quantas vezes precisar, sem limpar o banco.
+
+### 6. Tire o print e envie
+
+Tire um print da **tela inteira**, com a barra de tarefas, a data e a hora visíveis. No Windows, use `Win+Shift+S` ou a tecla `PrtSc`. O print precisa mostrar:
+
+- o seu nome no campo **Equipe ou aluno**;
+- a **URL da API**;
+- os **15 passos** e o resumo (**15 de 15 aprovados**, ou quantos passaram).
+
+Depois clique em **Copiar relatório** e cole o texto no campo de envio do AVA, junto com o print. O relatório traz a data, a hora e o resultado de cada passo.
+
+Se nem todos os passos passarem, envie mesmo assim: o print com o que funcionou também é avaliado.
+
+## Problemas comuns
+
+| O que aparece | Causa provável | O que fazer |
+|---|---|---|
+| "Sem resposta" em todos os passos | API fora do ar, URL errada ou CORS sem `http://localhost:5173` | Abra `/api/v1/info` no navegador; confira a porta e a configuração de CORS |
+| Passo 1 falha com 404 | `GET /api/v1/info` não existe na sua API | Implemente a rota conforme o Mapa |
+| Cadastro falha com 400 | Nomes de campos diferentes do Mapa | Compare a requisição da bancada com o seu DTO |
+| Passos 13 a 15 falham com "deveria vir como application/problem+json" | O erro não está no formato ProblemDetail | Responda os erros como ProblemDetail (RFC 9457), como pede o Mapa |
+| `node` não é reconhecido | Node.js não instalado ou terminal aberto antes da instalação | Instale o Node.js LTS e abra um terminal novo |
+| Porta 5173 em uso | Outro programa usando a porta (por exemplo, um projeto Vite) | Feche o outro programa. Mantenha a 5173, que é a origem liberada no CORS da sua API |

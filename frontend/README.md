@@ -9,6 +9,8 @@ Ferramenta do professor para validar, ao vivo e em sala, a API ServiceHub de cad
 | Ciclo do serviço | prestador publica serviço → cliente contrata (PENDING) → prestador aceita → inicia → conclui → cliente avalia → avaliações públicas |
 | Contrato de segurança e erros | sem token = 401, cliente publicando serviço = 403, ordem concluída voltando a PENDING = 409 (todos em ProblemDetail) |
 
+> **Alunos:** o passo a passo para rodar a bancada contra a sua API e enviar o print está em [docs/alunos/bancada.md](../docs/alunos/bancada.md).
+
 ## Pré-requisitos
 
 - Node.js 18 ou superior.
