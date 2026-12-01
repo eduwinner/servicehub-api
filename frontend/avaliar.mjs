@@ -197,7 +197,7 @@ async function avaliar(eq) {
     console.log('  rodando a bancada…');
     const pw = run(playwright, ['test', '--project=rapido', '--output', join(out, 'test-results')], {
       cwd: here, timeout: 10 * 60_000,
-      env: { API_URL: url, EQUIPE: eq.equipe, SAIDA_DIR: out, PLAYWRIGHT_HTML_REPORT: join(out, 'playwright-report') },
+      env: { API_URL: url, EQUIPE: eq.equipe, REPO: eq.repositorio.replace(/\.git$/, ''), SAIDA_DIR: out, PLAYWRIGHT_HTML_REPORT: join(out, 'playwright-report') },
     });
     writeFileSync(join(out, 'playwright.log'), pw.out);
 

@@ -56,6 +56,7 @@ Acesse **http://localhost:5173** e preencha o topo da página:
 | Campo | O que colocar |
 |---|---|
 | Equipe ou aluno | Seu **nome completo** e o nome da equipe |
+| Repositório no GitHub | O link do repositório do seu projeto, por exemplo `https://github.com/seu-usuario/servicehub` |
 | URL da API | `http://localhost:8090` (troque só se a sua API usa outra porta) |
 | Ritmo | **Rápido** |
 
@@ -75,12 +76,12 @@ Se algum passo falhar:
 
 ### 6. Gere o PDF e envie
 
-1. Confira se o seu nome está no campo **Equipe ou aluno**. Sem ele, a bancada não gera o PDF.
+1. Confira se o seu nome e o link do repositório estão preenchidos. Sem eles, a bancada não gera o PDF.
 2. Clique em **Gerar PDF**, abaixo da lista de passos.
 3. Na janela de impressão, escolha o destino **Salvar como PDF** e salve o arquivo.
 4. Envie o PDF no AVA.
 
-O PDF traz o seu nome, a URL da API, a data e a hora da execução, o resultado de cada um dos 15 passos (com o motivo das falhas), a resposta do `GET /api/v1/info` da sua API e os usuários que a bancada criou no seu banco. O professor pode conferir esses usuários no banco da sua API.
+O PDF traz o seu nome, o link do repositório, a URL da API, a data e a hora da execução, o resultado de cada um dos 15 passos (com o motivo das falhas), a resposta do `GET /api/v1/info` da sua API e os usuários que a bancada criou no seu banco. O professor pode conferir esses usuários no banco da sua API.
 
 Não edite o PDF: envie o arquivo como a bancada gerou. Se nem todos os passos passarem, envie mesmo assim, porque o que funcionou também é avaliado.
 

@@ -24,7 +24,7 @@ cd frontend
 npm run bancada          # abre em http://localhost:5173
 ```
 
-Informe a equipe e a URL da API (padrão `http://localhost:8090`), escolha o ritmo **Apresentação** e clique em **Executar ciclo completo**. Clique em qualquer passo para ver a requisição e a resposta. **Gerar PDF** monta um relatório (aluno, URL, data, os 15 passos, resposta do `/api/v1/info` e usuários criados) e abre a impressão do navegador para salvar como PDF; exige o campo "Equipe ou aluno" preenchido. **Copiar relatório** gera um resumo em texto para colar no AVA ou na planilha de notas.
+Informe a equipe e a URL da API (padrão `http://localhost:8090`), escolha o ritmo **Apresentação** e clique em **Executar ciclo completo**. Clique em qualquer passo para ver a requisição e a resposta. **Gerar PDF** monta um relatório e abre a impressão do navegador para salvar como PDF. O relatório traz aluno, repositório, URL, data, os 15 passos, a resposta do `/api/v1/info`, as respostas de erro, os usuários criados e a linha pronta para o `equipes.csv`. Exige "Equipe ou aluno" e um link `https://github.com/...` no campo do repositório. **Copiar relatório** gera um resumo em texto para colar no AVA ou na planilha de notas.
 
 Atalhos pela URL: `http://localhost:5173/?api=http://localhost:8090&equipe=Grupo%203&ritmo=rapido`.
 

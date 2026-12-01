@@ -156,6 +156,11 @@ function baseUrl() {
   return $('#baseUrl').value.trim().replace(/\/+$/, '');
 }
 
+function repoUrl() {
+  return $('#repo').value.trim().replace(/\/+$/, '').replace(/\.git$/, '');
+}
+const REPO_GITHUB = /^https:\/\/(www\.)?github\.com\/[\w.-]+\/[\w.-]+$/;
+
 // ---------- execução ----------
 async function runStep(step) {
   const el = stepEl(step.id);
@@ -400,6 +405,7 @@ async function copyReport() {
   const team = $('#team').value.trim() || '(sem identificação)';
   const lines = [
     `Bancada ServiceHub — ${team}`,
+    `Repositório: ${repoUrl() || '(não informado)'}`,
     `API: ${baseUrl()}`,
     `Data: ${new Date().toLocaleString('pt-BR')}`,
     $('#summary').textContent,
@@ -460,6 +466,7 @@ function buildPrintReport() {
     h('p', { class: 'pr-sub' }, 'Ciclo completo do contrato do Mapa de Construção, executado contra a API do aluno.'),
     h('dl', {},
       h('dt', {}, 'Aluno / equipe'), h('dd', {}, team),
+      h('dt', {}, 'Repositório'), h('dd', {}, repoUrl()),
       h('dt', {}, 'URL da API'), h('dd', {}, baseUrl()),
       h('dt', {}, 'Executado em'), h('dd', {}, last.toLocaleString('pt-BR')),
       h('dt', {}, 'Gerado em'), h('dd', {}, new Date().toLocaleString('pt-BR'))),
@@ -483,6 +490,8 @@ function buildPrintReport() {
       h('dt', {}, 'Prestador'), h('dd', { class: 'mono' }, `${ctx.providerEmail || '—'}${id('providerId')}`),
       h('dt', {}, 'Cliente'), h('dd', { class: 'mono' }, `${ctx.clientEmail || '—'}${id('clientId')}`),
       h('dt', {}, 'Serviço / ordem'), h('dd', { class: 'mono' }, `${ctx.serviceId ?? '—'} / ${ctx.requestId ?? '—'}`)),
+    h('h2', {}, 'Linha para a avaliação em lote (equipes.csv)'),
+    h('pre', {}, `${team.replace(/[;,]/g, ' ')};${repoUrl()}.git;etapa-final`),
     h('p', { class: 'pr-foot' }, 'Gerado pela bancada de testes da disciplina Desenvolvimento de API Back-End (UniEVANGÉLICA).'));
 }
 
@@ -491,6 +500,11 @@ function pdfReport() {
   if (!$('#team').value.trim()) {
     toast('Preencha “Equipe ou aluno” antes de gerar o PDF.');
     $('#team').focus();
+    return;
+  }
+  if (!REPO_GITHUB.test(repoUrl())) {
+    toast('Informe o link do repositório no GitHub (https://github.com/usuario/projeto).');
+    $('#repo').focus();
     return;
   }
   if (!results.size) {
@@ -521,6 +535,11 @@ function init() {
   const saved = (() => { try { return localStorage.getItem('bancada.baseUrl'); } catch { return null; } })();
   $('#baseUrl').value = params.get('api') || saved || $('#baseUrl').value;
   if (params.get('equipe')) $('#team').value = params.get('equipe');
+  const savedRepo = (() => { try { return localStorage.getItem('bancada.repo'); } catch { return null; } })();
+  $('#repo').value = params.get('repo') || savedRepo || '';
+  $('#repo').addEventListener('change', () => {
+    try { localStorage.setItem('bancada.repo', repoUrl()); } catch { /* armazenamento indisponível */ }
+  });
   if (params.get('ritmo') === 'rapido') $('#pace').value = '0';
   $('#baseUrl').addEventListener('change', () => {
     try { localStorage.setItem('bancada.baseUrl', baseUrl()); } catch { /* armazenamento indisponível */ }

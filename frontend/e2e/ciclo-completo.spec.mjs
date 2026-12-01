@@ -6,6 +6,7 @@ import { join } from 'node:path';
 
 const API_URL = process.env.API_URL || 'http://localhost:8090';
 const EQUIPE = process.env.EQUIPE || '';
+const REPO = process.env.REPO || 'https://github.com/eduwinner/servicehub-api';
 // pasta onde gravar relatorio-bancada.pdf e resultado.json (usada pelo avaliar.mjs)
 const SAIDA_DIR = process.env.SAIDA_DIR || '';
 
@@ -46,6 +47,7 @@ test('ciclo completo do contrato ServiceHub', async ({ page }, testInfo) => {
 
   await test.step('gerar o relatório em PDF', async () => {
     if (!EQUIPE) await page.getByTestId('team').fill('Conferência automática');
+    await page.getByTestId('repo').fill(REPO);
     await page.evaluate(() => { window.print = () => { window.__printed = true; }; });
     await page.getByTestId('pdf-report').click();
     expect(await page.evaluate(() => window.__printed)).toBe(true);
