@@ -1,5 +1,7 @@
 # Bancada de testes: como rodar e enviar o PDF
 
+> Versão em PDF deste guia, boa para ler no celular: [Bancada.pdf](Bancada.pdf).
+
 A bancada é a mesma ferramenta que o professor usaria na apresentação. Ela roda o ciclo completo do Mapa de Construção contra a **sua** API, em 15 passos:
 
 | Grupo | Passos |

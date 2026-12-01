@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bancada de testes — como rodar e enviar o PDF</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm;
+    @bottom-right { content: "Guia da bancada · p. " counter(page); font: 8pt "Segoe UI", sans-serif; color: #6b7280; }
+    @bottom-left  { content: "Desenvolvimento de API Back-End · UniEVANGÉLICA"; font: 8pt "Segoe UI", sans-serif; color: #6b7280; }
+  }
+    :root { --ink:#1f2937; --muted:#6b7280; --line:#d1d5db; --soft:#f3f4f6; --accent:#1d4ed8; --accent-soft:#e8eefc;
+          --ok:#047857; --ok-soft:#e7f5ef; --bad:#b45309; --bad-soft:#fdf3e6; }
+  * { box-sizing: border-box; }
+  body { font: 11.5pt/1.6 "Segoe UI", "Calibri", Arial, sans-serif; color: var(--ink); margin: 0; background: #fff; }
+  h1 { font-size: 22pt; margin: 0 0 4mm; color: var(--accent); break-after: avoid; }
+  h2 { font-size: 15.5pt; margin: 8mm 0 3mm; padding-bottom: 1mm; border-bottom: 1.5px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 5mm 0 2mm; break-after: avoid; }
+  p { margin: 0 0 2.8mm; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 10pt; }
+  code { background: var(--soft); padding: 0 1mm; border-radius: 2px; }
+  pre { font: 9.4pt/1.45 Consolas, "Cascadia Mono", monospace; background: var(--soft); border: 1px solid var(--line);
+        border-radius: 4px; padding: 2.5mm 3mm; margin: 0 0 3.5mm; white-space: pre-wrap; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 10pt; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th { background: var(--accent-soft); text-align: left; font-weight: 600; padding: 1.4mm 2mm; border: 1px solid var(--line); }
+  td { padding: 1.3mm 2mm; border: 1px solid var(--line); vertical-align: top; }
+  .page { break-before: page; }
+  .note { border: 1px solid #c7d4f5; background: var(--accent-soft); padding: 2.5mm 3.5mm; margin: 0 0 3.5mm; border-radius: 4px; break-inside: avoid; }
+  .warn { border: 1px solid #f0d2ad; background: var(--bad-soft); padding: 2.5mm 3.5mm; margin: 0 0 3.5mm; border-radius: 4px; break-inside: avoid; }
+  .note p:last-child, .warn p:last-child { margin-bottom: 0; }
+  .label { font-size: 8.8pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 1mm; }
+  .warn .label { color: var(--bad); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 3.5mm; }
+  .card { border: 1px solid var(--line); border-radius: 4px; padding: 2.5mm 3mm; break-inside: avoid; }
+  .card .ch { margin: 0 0 1.5mm; font-size: 11.5pt; }
+  .card p { text-align: left; }
+  .card pre { font-size: 8.8pt; }
+  .bad { border-color: #f0d2ad; background: var(--bad-soft); }
+  .good { border-color: #b7e0cc; background: var(--ok-soft); }
+  .bad .ch { color: var(--bad); } .good .ch { color: var(--ok); }
+  .figure { border: 1px solid var(--line); border-radius: 4px; padding: 3mm; margin: 0 0 4mm; break-inside: avoid; text-align: center; }
+  .figure svg { max-width: 96%; }
+  figcaption { font-size: 9.4pt; color: var(--muted); margin-top: 1.5mm; }
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li::before { content: "☐  "; }
+  dl.gloss { display: grid; grid-template-columns: 38mm 1fr; gap: 1.6mm 4mm; font-size: 10.5pt; }
+  dl.gloss dt { font-weight: 600; }
+  dl.gloss dd { margin: 0; }
+  .ex { counter-reset: ex; padding-left: 0; list-style: none; }
+  .ex > li { counter-increment: ex; position: relative; padding-left: 9mm; margin-bottom: 2.5mm; break-inside: avoid; }
+  .ex > li::before { content: counter(ex) "."; position: absolute; left: 0; font-weight: 700; color: var(--accent); }
+  .cover { margin-bottom: 4mm; }
+  p:has(+ pre), h3 + p { break-after: avoid; }
+  .cover .top { border-top: 6px solid var(--accent); padding-top: 7mm; }
+  .cover .kicker { font-size: 10pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .cover h1 { font-size: 30pt; line-height: 1.1; margin: 3mm 0 2mm; color: var(--ink); }
+  .cover .sub { font-size: 13.5pt; color: var(--accent); margin-bottom: 6mm; }
+  .cover .lead { font-size: 12pt; }
+  .toc { border: 1px solid var(--line); border-radius: 4px; padding: 3mm 5mm; background: #fafbfd; margin-top: 5mm; }
+  .toc .toc-h { margin: 0 0 2mm; padding: 0; border: 0; font-size: 12.5pt; }
+  .toc ol { padding-left: 6mm; columns: 2; column-gap: 12mm; font-size: 11pt; margin: 0; }
+  a { color: var(--accent); text-decoration: none; }
+  .back { float: right; font-size: 9.5pt; font-weight: 400; margin-top: 3mm; }
+  @media screen { body { max-width: 210mm; margin: 0 auto; padding: 14mm 16mm; }
+    html { background: #e5e7eb; } body { box-shadow: 0 0 12px rgba(0,0,0,.12); }
+    .page { margin-top: 14mm; padding-top: 10mm; border-top: 1px dashed var(--line); } }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="top">
+    <div class="kicker">Desenvolvimento de API Back-End · Engenharia de Software · 6º período</div>
+    <h1>Bancada de testes<br>Como rodar e enviar o PDF</h1>
+    <div class="sub">Guia de entrega: a sua API contra o contrato do Mapa, em 15 passos</div>
+    <p class="lead">A bancada é a mesma ferramenta que o professor usaria na apresentação. Ela roda o ciclo completo do Mapa de Construção contra a <b>sua</b> API. Você vai rodar a bancada no seu computador e enviar no AVA o relatório em PDF que ela gera.</p>
+  </div>
+</section>
+
+<h2>Os 15 passos</h2>
+<table>
+  <thead><tr><th style="width:24%">Grupo</th><th>Passos</th></tr></thead>
+  <tr><td>Conexão</td><td>1. API no ar (<code>GET /api/v1/info</code>)</td></tr>
+  <tr><td>Cadastro e login</td><td>2 a 5. Cadastrar prestador e cliente, login de cada um</td></tr>
+  <tr><td>Ciclo do serviço</td><td>6 a 12. Prestador publica serviço, cliente contrata (PENDING), prestador aceita, inicia e conclui, cliente avalia, avaliações públicas</td></tr>
+  <tr><td>Segurança e erros</td><td>13 a 15. Sem token = 401, cliente publicando serviço = 403, ordem concluída voltando a PENDING = 409, todos em ProblemDetail</td></tr>
+</table>
+
+<h2>O que você precisa</h2>
+<ul>
+  <li><b>Git</b>, para baixar a bancada (ou baixe o ZIP pelo GitHub, ver passo 2).</li>
+  <li><b>Node.js 18 ou superior</b>. Para conferir, rode <code>node -v</code> no terminal. Se não tiver, instale a versão LTS em <a href="https://nodejs.org">nodejs.org</a>.</li>
+  <li><b>Docker Desktop</b> aberto, para subir a sua API.</li>
+  <li>A sua API com <b>CORS liberado para <code>http://localhost:5173</code></b>. É uma exigência do Mapa: sem isso, o navegador bloqueia as chamadas da bancada.</li>
+</ul>
+
+<h2>Passo a passo</h2>
+
+<h3>1. Suba a sua API</h3>
+<p>Na pasta do <b>seu</b> projeto:</p>
+<pre>docker compose up -d --build</pre>
+<p>Espere os containers subirem e abra <code>http://localhost:8090/api/v1/info</code> no navegador. Se aparecer o JSON de informações da API, pode seguir.</p>
+
+<h3>2. Baixe a bancada</h3>
+<p>Em outra pasta (fora do seu projeto):</p>
+<pre>git clone https://github.com/eduwinner/servicehub-api.git</pre>
+<p>Sem Git: abra <a href="https://github.com/eduwinner/servicehub-api">github.com/eduwinner/servicehub-api</a>, clique em <b>Code › Download ZIP</b> e descompacte. Você só vai usar a pasta <code>frontend</code>.</p>
+
+<h3>3. Inicie a bancada</h3>
+<pre>cd servicehub-api/frontend
+node serve.mjs</pre>
+<p>Deve aparecer <code>Bancada ServiceHub em http://localhost:5173</code>. Não precisa de <code>npm install</code>. Deixe esse terminal aberto enquanto usa a bancada; para encerrar, aperte <code>Ctrl+C</code>.</p>
+
+<h3>4. Abra a bancada no navegador</h3>
+<p>Acesse <b>http://localhost:5173</b> e preencha o topo da página:</p>
+<table>
+  <thead><tr><th style="width:28%">Campo</th><th>O que colocar</th></tr></thead>
+  <tr><td>Equipe ou aluno</td><td>Seu <b>nome completo</b> e o nome da equipe</td></tr>
+  <tr><td>Repositório no GitHub</td><td>O link do repositório do seu projeto, por exemplo <code>https://github.com/seu-usuario/servicehub</code></td></tr>
+  <tr><td>URL da API</td><td><code>http://localhost:8090</code> (troque só se a sua API usa outra porta)</td></tr>
+  <tr><td>Ritmo</td><td><b>Rápido</b></td></tr>
+</table>
+
+<h3>5. Rode o ciclo</h3>
+<p>Clique em <b>Executar ciclo completo</b> e espere terminar. Cada passo fica verde (aprovado) ou vermelho (falhou). O resultado esperado, acima da lista de passos, é:</p>
+<div class="note"><p><b>15 de 15 aprovados · contrato atendido</b></p></div>
+<p>Se algum passo falhar:</p>
+<ol>
+  <li>Clique no passo vermelho. O painel da direita mostra a requisição que a bancada enviou, a resposta da sua API e o motivo da falha (por exemplo, “Esperado 201, recebido 400”).</li>
+  <li>Corrija a API, suba de novo (<code>docker compose up -d --build</code>) e clique em <b>Reiniciar</b>.</li>
+  <li>Rode o ciclo outra vez. Cada execução cria usuários novos, então pode repetir quantas vezes precisar, sem limpar o banco.</li>
+</ol>
+
+<h3>6. Gere o PDF e envie</h3>
+<ol>
+  <li>Confira se o seu nome e o link do repositório estão preenchidos. Sem eles, a bancada não gera o PDF.</li>
+  <li>Clique em <b>Gerar PDF</b>, no topo da página, ao lado de <b>Reiniciar</b>. O botão só aparece quando o ciclo completo termina.</li>
+  <li>Na janela de impressão, escolha o destino <b>Salvar como PDF</b> e salve o arquivo.</li>
+  <li>Envie o PDF no AVA.</li>
+</ol>
+<p>O PDF traz o seu nome, o link do repositório, a URL da API, a data e a hora da execução, o resultado de cada um dos 15 passos (com o motivo das falhas), a resposta do <code>GET /api/v1/info</code> da sua API e os usuários que a bancada criou no seu banco. O professor pode conferir esses usuários no banco da sua API.</p>
+<div class="warn"><div class="label">Atenção</div><p>Não edite o PDF: envie o arquivo como a bancada gerou. Se nem todos os passos passarem, envie mesmo assim, porque o que funcionou também é avaliado.</p></div>
+
+<h2>Como o professor confere</h2>
+<p>Além do seu PDF, o professor roda a mesma bancada contra o <b>código do seu repositório no GitHub</b>, na tag <code>etapa-final</code>. Por isso:</p>
+<ul>
+  <li>deixe o repositório <b>público</b> ou adicione o professor (<code>eduwinner</code>) como colaborador. Sem acesso, o repositório não pode ser clonado e a entrega fica sem avaliação;</li>
+  <li>crie e envie a tag <code>etapa-final</code> no commit da versão final (<code>git tag -a etapa-final -m "versão final"</code> e <code>git push origin etapa-final</code>);</li>
+  <li>o <code>docker compose up -d --build</code> precisa subir a API e o banco <b>sem passo manual</b>, num computador que só tem o seu repositório clonado (nada de <code>.env</code> que só existe na sua máquina);</li>
+  <li>a API precisa responder na porta 8090, como pede o Mapa.</li>
+</ul>
+<p>Se o resultado da execução do professor for diferente do seu PDF, vale o da execução do professor.</p>
+
+<h2>Problemas comuns</h2>
+<table>
+  <thead><tr><th style="width:30%">O que aparece</th><th style="width:32%">Causa provável</th><th>O que fazer</th></tr></thead>
+  <tr><td>“Sem resposta” em todos os passos</td><td>API fora do ar, URL errada ou CORS sem <code>http://localhost:5173</code></td><td>Abra <code>/api/v1/info</code> no navegador; confira a porta e a configuração de CORS</td></tr>
+  <tr><td>Passo 1 falha com 404</td><td><code>GET /api/v1/info</code> não existe na sua API</td><td>Implemente a rota conforme o Mapa</td></tr>
+  <tr><td>Cadastro falha com 400</td><td>Nomes de campos diferentes do Mapa</td><td>Compare a requisição da bancada com o seu DTO</td></tr>
+  <tr><td>Passos 13 a 15 falham com “deveria vir como application/problem+json”</td><td>O erro não está no formato ProblemDetail</td><td>Responda os erros como ProblemDetail (RFC 9457), como pede o Mapa</td></tr>
+  <tr><td><code>node</code> não é reconhecido</td><td>Node.js não instalado ou terminal aberto antes da instalação</td><td>Instale o Node.js LTS e abra um terminal novo</td></tr>
+  <tr><td>Porta 5173 em uso</td><td>Outro programa usando a porta (por exemplo, um projeto Vite)</td><td>Feche o outro programa. Mantenha a 5173, que é a origem liberada no CORS da sua API</td></tr>
+</table>
+
+</body>
+</html>
