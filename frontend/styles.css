@@ -107,8 +107,8 @@ p { margin: 0; }
 .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .btn-primary[aria-busy="true"] { cursor: progress; }
 .btn-small { min-height: 2.2rem; padding: 0.3rem 0.75rem; font-size: 0.85rem; }
-.btn-quiet { border-color: transparent; background: transparent; color: var(--ink-2); }
-.report-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.btn-quiet { border-color: transparent; background: transparent; color: var(--ink-2); margin-top: 0.75rem; }
+.btn[hidden] { display: none; }
 .btn-quiet:hover { background: var(--surface-2); color: var(--ink); }
 
 /* ---------- área de trabalho ---------- */

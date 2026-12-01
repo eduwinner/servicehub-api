@@ -264,6 +264,13 @@ async function runAll(event) {
   btn.removeAttribute('aria-busy');
   btn.textContent = 'Executar ciclo completo';
   document.body.dataset.run = failed ? 'fail' : 'ok';
+  showReportActions(true);
+}
+
+/** Gerar PDF e Copiar relatório só fazem sentido depois de um ciclo completo. */
+function showReportActions(show) {
+  $('#pdfReport').hidden = !show;
+  $('#copyReport').hidden = !show;
 }
 
 function reset() {
@@ -272,6 +279,7 @@ function reset() {
   for (const step of STEPS) setState(stepEl(step.id), 'idle', 'não executado');
   selectedId = null;
   document.body.dataset.run = 'idle';
+  showReportActions(false);
   renderInspector(null);
   renderSummary();
 }
@@ -387,6 +395,8 @@ function buildSteps() {
     runBtn.addEventListener('click', async () => {
       if (running) return;
       if (!ctx.providerEmail) ctx = newContext();
+      // passo avulso: o relatório só vale para um ciclo completo, sem retoques
+      showReportActions(false);
       await runStep(step);
     });
     list.append(li);

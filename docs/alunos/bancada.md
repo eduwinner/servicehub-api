@@ -77,7 +77,7 @@ Se algum passo falhar:
 ### 6. Gere o PDF e envie
 
 1. Confira se o seu nome e o link do repositório estão preenchidos. Sem eles, a bancada não gera o PDF.
-2. Clique em **Gerar PDF**, abaixo da lista de passos.
+2. Clique em **Gerar PDF**, no topo da página, ao lado de **Reiniciar**. O botão só aparece quando o ciclo completo termina.
 3. Na janela de impressão, escolha o destino **Salvar como PDF** e salve o arquivo.
 4. Envie o PDF no AVA.
 

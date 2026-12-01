@@ -43,6 +43,9 @@
       <div class="actions">
         <button type="submit" class="btn btn-primary" id="runAll" data-testid="run-all">Executar ciclo completo</button>
         <button type="button" class="btn" id="reset" data-testid="reset">Reiniciar</button>
+        <!-- aparecem só quando o ciclo completo termina -->
+        <button type="button" class="btn" id="pdfReport" data-testid="pdf-report" hidden>Gerar PDF</button>
+        <button type="button" class="btn" id="copyReport" data-testid="copy-report" hidden>Copiar relatório</button>
       </div>
     </form>
   </header>
@@ -54,10 +57,6 @@
         <p class="summary" id="summary" data-testid="summary" aria-live="polite">Nenhum passo executado.</p>
       </div>
       <ol class="steps" id="steps" data-testid="steps"></ol>
-      <div class="report-actions">
-        <button type="button" class="btn" id="pdfReport" data-testid="pdf-report">Gerar PDF</button>
-        <button type="button" class="btn btn-quiet" id="copyReport" data-testid="copy-report">Copiar relatório</button>
-      </div>
     </section>
 
     <section class="inspector" aria-labelledby="inspector-title" data-testid="inspector">
