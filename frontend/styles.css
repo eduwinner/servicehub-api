@@ -107,7 +107,8 @@ p { margin: 0; }
 .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .btn-primary[aria-busy="true"] { cursor: progress; }
 .btn-small { min-height: 2.2rem; padding: 0.3rem 0.75rem; font-size: 0.85rem; }
-.btn-quiet { border-color: transparent; background: transparent; color: var(--ink-2); margin-top: 0.75rem; }
+.btn-quiet { border-color: transparent; background: transparent; color: var(--ink-2); }
+.report-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
 .btn-quiet:hover { background: var(--surface-2); color: var(--ink); }
 
 /* ---------- área de trabalho ---------- */
@@ -280,6 +281,31 @@ p { margin: 0; }
   .workspace { padding: 1rem; }
   .step-main { grid-template-columns: 2rem 1fr; }
   .step-actor, .step-status { grid-column: 2; justify-self: start; text-align: left; min-width: 0; }
+}
+
+/* ---------- relatório em PDF (só na impressão) ---------- */
+.print-report { display: none; }
+
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html { font-size: 10.5pt; }
+  body > :not(.print-report) { display: none !important; }
+  .print-report { display: block; color: #111; font-family: var(--font); }
+  .print-report h1 { font-size: 1.6rem; margin: 0 0 0.2rem; }
+  .print-report h2 { font-size: 1.1rem; margin: 1.1rem 0 0.4rem; break-after: avoid; }
+  .print-report .pr-sub { margin: 0 0 0.8rem; color: #444; }
+  .print-report .pr-result { font-size: 1.25rem; font-weight: 700; margin: 0.6rem 0; padding: 0.5rem 0.7rem; border: 1.5px solid #111; border-radius: 6px; }
+  .print-report dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 1rem; margin: 0; }
+  .print-report dt { font-weight: 600; }
+  .print-report dd { margin: 0; overflow-wrap: anywhere; }
+  .print-report table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .print-report th, .print-report td { text-align: left; vertical-align: top; padding: 0.25rem 0.35rem; border-bottom: 1px solid #bbb; }
+  .print-report th { border-bottom: 1.5px solid #111; }
+  .print-report tr { break-inside: avoid; }
+  .print-report .mono, .print-report pre { font-family: var(--mono); font-size: 0.85rem; }
+  .print-report pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; padding: 0.5rem; border: 1px solid #bbb; border-radius: 4px; }
+  .print-report .pr-fail { font-weight: 700; }
+  .print-report .pr-foot { margin-top: 1rem; color: #444; font-size: 0.85rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

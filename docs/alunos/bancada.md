@@ -1,4 +1,4 @@
-# Bancada de testes: como rodar e enviar o print
+# Bancada de testes: como rodar e enviar o PDF
 
 A bancada é a mesma ferramenta que o professor usaria na apresentação. Ela roda o ciclo completo do Mapa de Construção contra a **sua** API, em 15 passos:
 
@@ -9,7 +9,7 @@ A bancada é a mesma ferramenta que o professor usaria na apresentação. Ela ro
 | Ciclo do serviço | 6 a 12. Prestador publica serviço, cliente contrata (PENDING), prestador aceita, inicia e conclui, cliente avalia, avaliações públicas |
 | Segurança e erros | 13 a 15. Sem token = 401, cliente publicando serviço = 403, ordem concluída voltando a PENDING = 409, todos em ProblemDetail |
 
-Você vai rodar a bancada no seu computador e enviar um print do resultado no AVA.
+Você vai rodar a bancada no seu computador e enviar no AVA o relatório em PDF que ela gera.
 
 ## O que você precisa
 
@@ -73,17 +73,16 @@ Se algum passo falhar:
 2. Corrija a API, suba de novo (`docker compose up -d --build`) e clique em **Reiniciar**.
 3. Rode o ciclo outra vez. Cada execução cria usuários novos, então pode repetir quantas vezes precisar, sem limpar o banco.
 
-### 6. Tire o print e envie
+### 6. Gere o PDF e envie
 
-Tire um print da **tela inteira**, com a barra de tarefas, a data e a hora visíveis. No Windows, use `Win+Shift+S` ou a tecla `PrtSc`. O print precisa mostrar:
+1. Confira se o seu nome está no campo **Equipe ou aluno**. Sem ele, a bancada não gera o PDF.
+2. Clique em **Gerar PDF**, abaixo da lista de passos.
+3. Na janela de impressão, escolha o destino **Salvar como PDF** e salve o arquivo.
+4. Envie o PDF no AVA.
 
-- o seu nome no campo **Equipe ou aluno**;
-- a **URL da API**;
-- os **15 passos** e o resumo (**15 de 15 aprovados**, ou quantos passaram).
+O PDF traz o seu nome, a URL da API, a data e a hora da execução, o resultado de cada um dos 15 passos (com o motivo das falhas), a resposta do `GET /api/v1/info` da sua API e os usuários que a bancada criou no seu banco. O professor pode conferir esses usuários no banco da sua API.
 
-Depois clique em **Copiar relatório** e cole o texto no campo de envio do AVA, junto com o print. O relatório traz a data, a hora e o resultado de cada passo.
-
-Se nem todos os passos passarem, envie mesmo assim: o print com o que funcionou também é avaliado.
+Não edite o PDF: envie o arquivo como a bancada gerou. Se nem todos os passos passarem, envie mesmo assim, porque o que funcionou também é avaliado.
 
 ## Problemas comuns
 

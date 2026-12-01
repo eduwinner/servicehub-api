@@ -9,7 +9,7 @@ Ferramenta do professor para validar, ao vivo e em sala, a API ServiceHub de cad
 | Ciclo do serviço | prestador publica serviço → cliente contrata (PENDING) → prestador aceita → inicia → conclui → cliente avalia → avaliações públicas |
 | Contrato de segurança e erros | sem token = 401, cliente publicando serviço = 403, ordem concluída voltando a PENDING = 409 (todos em ProblemDetail) |
 
-> **Alunos:** o passo a passo para rodar a bancada contra a sua API e enviar o print está em [docs/alunos/bancada.md](../docs/alunos/bancada.md).
+> **Alunos:** o passo a passo para rodar a bancada contra a sua API e enviar o relatório em PDF está em [docs/alunos/bancada.md](../docs/alunos/bancada.md).
 
 ## Pré-requisitos
 
@@ -24,7 +24,7 @@ cd frontend
 npm run bancada          # abre em http://localhost:5173
 ```
 
-Informe a equipe e a URL da API (padrão `http://localhost:8090`), escolha o ritmo **Apresentação** e clique em **Executar ciclo completo**. Clique em qualquer passo para ver a requisição e a resposta. **Copiar relatório** gera um resumo em texto para colar no AVA ou na planilha de notas.
+Informe a equipe e a URL da API (padrão `http://localhost:8090`), escolha o ritmo **Apresentação** e clique em **Executar ciclo completo**. Clique em qualquer passo para ver a requisição e a resposta. **Gerar PDF** monta um relatório (aluno, URL, data, os 15 passos, resposta do `/api/v1/info` e usuários criados) e abre a impressão do navegador para salvar como PDF; exige o campo "Equipe ou aluno" preenchido. **Copiar relatório** gera um resumo em texto para colar no AVA ou na planilha de notas.
 
 Atalhos pela URL: `http://localhost:5173/?api=http://localhost:8090&equipe=Grupo%203&ritmo=rapido`.
 

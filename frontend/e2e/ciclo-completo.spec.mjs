@@ -40,6 +40,23 @@ test('ciclo completo do contrato ServiceHub', async ({ page }, testInfo) => {
     });
   }
 
+  await test.step('gerar o relatório em PDF', async () => {
+    if (!EQUIPE) await page.getByTestId('team').fill('Conferência automática');
+    await page.evaluate(() => { window.print = () => { window.__printed = true; }; });
+    await page.getByTestId('pdf-report').click();
+    expect(await page.evaluate(() => window.__printed)).toBe(true);
+    const report = page.getByTestId('print-report');
+    await expect(report).toContainText(API_URL);
+    await expect(report).toContainText(await page.getByTestId('summary').textContent());
+    await expect(report.locator('tbody tr')).toHaveCount(count);
+    // headless: anexa o PDF de verdade ao relatório do Playwright (page.pdf não existe com janela)
+    if (testInfo.project.use.headless !== false) {
+      await page.emulateMedia({ media: 'print' });
+      await testInfo.attach('relatorio-bancada.pdf', { body: await page.pdf({ format: 'A4' }), contentType: 'application/pdf' });
+      await page.emulateMedia({ media: 'screen' });
+    }
+  });
+
   await test.step('resultado', async () => {
     await expect(page.getByTestId('summary')).toContainText('contrato atendido');
   });

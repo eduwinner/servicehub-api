@@ -50,7 +50,10 @@
         <p class="summary" id="summary" data-testid="summary" aria-live="polite">Nenhum passo executado.</p>
       </div>
       <ol class="steps" id="steps" data-testid="steps"></ol>
-      <button type="button" class="btn btn-quiet" id="copyReport" data-testid="copy-report">Copiar relatório</button>
+      <div class="report-actions">
+        <button type="button" class="btn" id="pdfReport" data-testid="pdf-report">Gerar PDF</button>
+        <button type="button" class="btn btn-quiet" id="copyReport" data-testid="copy-report">Copiar relatório</button>
+      </div>
     </section>
 
     <section class="inspector" aria-labelledby="inspector-title" data-testid="inspector">
@@ -73,6 +76,9 @@
       <p class="verdict" id="verdict" data-testid="verdict" hidden></p>
     </section>
   </main>
+
+  <!-- relatório para "Salvar como PDF": montado ao clicar em Gerar PDF, visível só na impressão -->
+  <article class="print-report" id="printReport" data-testid="print-report"></article>
 
   <template id="stepTemplate">
     <li class="step" data-state="idle">

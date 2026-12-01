@@ -220,6 +220,7 @@ async function runStep(step) {
 }
 
 function finish(step, el, result) {
+  result.at = new Date();
   results.set(step.id, result);
   const label = result.response && result.response.status != null
     ? (result.ok ? `${result.response.status} ✓` : `${result.response.status} ✗ esperado ${step.expect}`)
@@ -419,6 +420,79 @@ async function copyReport() {
   }
 }
 
+// ---------- relatório em PDF ----------
+/** Cria um elemento só com textContent: respostas da API nunca viram HTML no relatório. */
+function h(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, v));
+  children.flat().forEach((c) => node.append(c instanceof Node ? c : document.createTextNode(String(c))));
+  return node;
+}
+
+function buildPrintReport() {
+  const team = $('#team').value.trim();
+  const done = [...results.values()];
+  const last = done.reduce((a, r) => (r.at > a ? r.at : a), done[0].at);
+  const info = results.get('info');
+  const infoText = info && info.response
+    ? (info.response.json != null ? JSON.stringify(info.response.json, null, 2) : info.response.text || '(sem corpo)')
+    : '(o passo 1 não foi executado)';
+  const id = (key) => (ctx[key] != null ? ` · id ${ctx[key]}` : '');
+
+  const rows = STEPS.map((s, i) => {
+    const r = results.get(s.id);
+    const status = r && r.response && r.response.status != null ? r.response.status : '—';
+    const route = r && r.request ? r.request.url.slice(baseUrl().length) : `${routeTemplate(s)}`;
+    const verdict = !r ? 'não executado' : r.ok ? 'OK' : 'FALHOU';
+    return h('tr', {},
+      h('td', {}, i + 1),
+      h('td', {}, s.title),
+      h('td', { class: 'mono' }, `${s.method} ${route}`),
+      h('td', {}, s.expect),
+      h('td', {}, status),
+      h('td', {}, r && r.response ? `${r.response.ms} ms` : '—'),
+      h('td', r && !r.ok ? { class: 'pr-fail' } : {}, verdict),
+      h('td', {}, r && !r.ok ? r.message : ''));
+  });
+
+  $('#printReport').replaceChildren(
+    h('h1', {}, 'Relatório da Bancada ServiceHub'),
+    h('p', { class: 'pr-sub' }, 'Ciclo completo do contrato do Mapa de Construção, executado contra a API do aluno.'),
+    h('dl', {},
+      h('dt', {}, 'Aluno / equipe'), h('dd', {}, team),
+      h('dt', {}, 'URL da API'), h('dd', {}, baseUrl()),
+      h('dt', {}, 'Executado em'), h('dd', {}, last.toLocaleString('pt-BR')),
+      h('dt', {}, 'Gerado em'), h('dd', {}, new Date().toLocaleString('pt-BR'))),
+    h('p', { class: 'pr-result' }, $('#summary').textContent),
+    h('h2', {}, 'Passos'),
+    h('table', {},
+      h('thead', {}, h('tr', {}, ['#', 'Passo', 'Requisição', 'Esperado', 'Recebido', 'Tempo', 'Resultado', 'Motivo'].map((t) => h('th', {}, t)))),
+      h('tbody', {}, rows)),
+    h('h2', {}, 'Identificação da API testada (resposta de GET /api/v1/info)'),
+    h('pre', {}, infoText),
+    h('h2', {}, 'Usuários criados nesta execução (conferíveis no banco da API)'),
+    h('dl', {},
+      h('dt', {}, 'Prestador'), h('dd', { class: 'mono' }, `${ctx.providerEmail || '—'}${id('providerId')}`),
+      h('dt', {}, 'Cliente'), h('dd', { class: 'mono' }, `${ctx.clientEmail || '—'}${id('clientId')}`),
+      h('dt', {}, 'Serviço / ordem'), h('dd', { class: 'mono' }, `${ctx.serviceId ?? '—'} / ${ctx.requestId ?? '—'}`)),
+    h('p', { class: 'pr-foot' }, 'Gerado pela bancada de testes da disciplina Desenvolvimento de API Back-End (UniEVANGÉLICA).'));
+}
+
+function pdfReport() {
+  if (running) return;
+  if (!$('#team').value.trim()) {
+    toast('Preencha “Equipe ou aluno” antes de gerar o PDF.');
+    $('#team').focus();
+    return;
+  }
+  if (!results.size) {
+    toast('Execute o ciclo antes de gerar o PDF.');
+    return;
+  }
+  buildPrintReport();
+  window.print();
+}
+
 function toast(message) {
   let el = document.querySelector('.toast');
   if (!el) {
@@ -449,6 +523,7 @@ function init() {
   $('#config').addEventListener('submit', runAll);
   $('#reset').addEventListener('click', () => { if (!running) reset(); });
   $('#copyReport').addEventListener('click', copyReport);
+  $('#pdfReport').addEventListener('click', pdfReport);
 }
 
 init();
