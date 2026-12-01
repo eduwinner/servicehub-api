@@ -79,7 +79,7 @@ Se algum passo falhar:
 1. Confira se o seu nome e o link do repositório estão preenchidos. Sem eles, a bancada não gera o PDF.
 2. Clique em **Gerar PDF**, no topo da página, ao lado de **Reiniciar**. O botão só aparece quando o ciclo completo termina.
 3. Na janela de impressão, escolha o destino **Salvar como PDF** e salve o arquivo.
-4. Envie o PDF no AVA.
+4. Envie o PDF no AVA no dia da 3ª V.A.
 
 O PDF traz o seu nome, o link do repositório, a URL da API, a data e a hora da execução, o resultado de cada um dos 15 passos (com o motivo das falhas), a resposta do `GET /api/v1/info` da sua API e os usuários que a bancada criou no seu banco. O professor pode conferir esses usuários no banco da sua API.
 
