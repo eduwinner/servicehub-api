@@ -8,11 +8,11 @@
 // outros containers da máquina), espera /api/v1/info, roda o Playwright, guarda PDF, JSON e logs e
 // derruba tudo. Ao final de cada equipe, atualiza <saida>/resultados.csv.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, copyFileSync, appendFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import { dirname, join, relative, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, copyFileSync, appendFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { createServer } from 'node:net';
 import { fileURLToPath } from 'node:url';
+import { hashesJava, lerReferencia, slug } from './avaliacao-comum.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const args = process.argv.slice(2);
@@ -25,34 +25,6 @@ const saida = resolve(opt('--saida', join(here, 'avaliacao')));
 const porta = Number(opt('--porta', 18090));
 const copiarEnv = args.includes('--copiar-env');
 const refPadrao = resolve(here, '..', 'docs', 'ensino', 'gabaritos', 'impressao-digital-referencia.txt');
-
-// ---------- impressão digital: arquivos .java idênticos aos da referência ----------
-// Mensagens de erro não servem (o Mapa e as apostilas mostram as mesmas); conteúdo de código serve.
-// Normaliza para resistir a troca de pacote, imports, comentários e formatação.
-const MIN_TAMANHO = 400;
-function normalizarJava(texto) {
-  return texto
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\/\/.*$/gm, '')
-    .replace(/^\s*(package|import)\s.*$/gm, '')
-    .replace(/\s+/g, '');
-}
-function hashesJava(raiz) {
-  const lista = [];
-  const visitar = (dir) => {
-    for (const nome of readdirSync(dir, { withFileTypes: true })) {
-      if (nome.name.startsWith('.') || ['target', 'node_modules', 'build'].includes(nome.name)) continue;
-      const p = join(dir, nome.name);
-      if (nome.isDirectory()) visitar(p);
-      else if (nome.name.endsWith('.java')) {
-        const n = normalizarJava(readFileSync(p, 'utf8'));
-        if (n.length >= MIN_TAMANHO) lista.push({ arquivo: relative(raiz, p), hash: createHash('sha256').update(n).digest('hex') });
-      }
-    }
-  };
-  if (existsSync(raiz)) visitar(raiz);
-  return lista;
-}
 
 if (args.includes('--gerar-referencia')) {
   const src = resolve(opt('--gerar-referencia', join(here, '..', 'src')));
@@ -69,9 +41,7 @@ if (!csvPath) {
   process.exit(1);
 }
 const refArquivo = opt('--referencia', existsSync(refPadrao) ? refPadrao : null);
-const referencia = new Map(refArquivo
-  ? readFileSync(refArquivo, 'utf8').split(/\r?\n/).filter((l) => l && !l.startsWith('#')).map((l) => [l.slice(0, 64), l.slice(65)])
-  : []);
+const referencia = lerReferencia(refArquivo);
 
 const MAPA_PORTA_API = 8090;
 const TEMPO_BUILD_MS = 20 * 60_000;
@@ -84,10 +54,6 @@ function run(cmd, cmdArgs, { cwd, env, timeout = 120_000, input } = {}) {
     shell: process.platform === 'win32' && cmd.endsWith('.cmd'),
   });
   return { ok: r.status === 0, out: `${r.stdout || ''}${r.stderr || ''}`, status: r.status };
-}
-
-function slug(text) {
-  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'equipe';
 }
 
 function lerEquipes(file) {

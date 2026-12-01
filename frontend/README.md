@@ -51,6 +51,39 @@ No Git Bash ou Linux: `API_URL=http://localhost:8090 EQUIPE="Grupo 3" npm run ao
 
 Cada passo vira uma etapa no relatório do Playwright; quando algo falha, a etapa traz anexada a requisição, a resposta e o motivo (por exemplo, "Esperado 201, recebido 400" ou "o erro deveria vir como application/problem+json").
 
+## Correção pelos PDFs entregues (professor)
+
+Baixe do AVA os PDFs gerados pela bancada para uma pasta e rode, com o Docker Desktop aberto:
+
+```bash
+npm run corrigir -- "C:\caminho\da\pasta-dos-pdfs"
+```
+
+O script:
+
+1. lê cada PDF e extrai o aluno, o link do repositório e o resultado que o aluno declarou;
+2. roda a avaliação em lote (seção seguinte) uma vez por repositório, mesmo que vários alunos da equipe tenham enviado PDF;
+3. compara os `.java` **linha a linha** com o projeto de referência (`../src`) e entre todas as equipes. Arquivos de mesmo nome com 90% ou mais de linhas iguais contam como cópia. Linhas curtas e genéricas, como `}`, `@Override` e `return x;`, ficam fora da conta;
+4. grava `avaliacao/correcao.csv`, uma linha por PDF, com o commit avaliado, o resultado declarado, a sua execução, a **nota sugerida** (nota máxima × passos aprovados na sua execução ÷ 15) e a coluna **revisar**.
+
+A coluna `revisar` aponta:
+
+- PDF sem link ou que não veio da bancada;
+- repositório que não subiu;
+- **divergência** entre o PDF do aluno e a sua execução;
+- **cópia da referência**;
+- **código igual ao de outra equipe**.
+
+A nota sugerida aparece mesmo quando há marcação: a decisão é sua. Cada pasta de equipe traz `plagio.txt` com os pares de arquivos e a porcentagem.
+
+Opções:
+
+- `--nota-max 25`: nota máxima;
+- `--limite 0.9`: porcentagem de linhas iguais para um arquivo contar como cópia;
+- `--min-arquivos 3`: quantos arquivos copiados levam a marcar para revisão;
+- `--referencia-src ../src`: onde está o código de referência;
+- também aceita `--porta`, `--copiar-env` e `--saida` da avaliação em lote.
+
 ## Avaliação em lote dos repositórios (professor)
 
 Roda a bancada contra o **código do GitHub** de cada equipe, não contra a máquina do aluno. Assim a nota não depende de um PDF que o aluno poderia ter gerado com outra API.

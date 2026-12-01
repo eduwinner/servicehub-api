@@ -9,9 +9,11 @@
     "teste": "playwright test --project=rapido",
     "aovivo": "playwright test --project=aovivo",
     "relatorio": "playwright show-report",
-    "avaliar": "node avaliar.mjs equipes.csv"
+    "avaliar": "node avaliar.mjs equipes.csv",
+    "corrigir": "node corrigir.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.61.1"
+    "@playwright/test": "1.61.1",
+    "pdfjs-dist": "4.10.38"
   }
 }
