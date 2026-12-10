@@ -107,3 +107,39 @@ export function lerCsv(arquivo) {
   const [cab, ...resto] = linhas.map(campos);
   return resto.map((v) => Object.fromEntries(cab.map((c, i) => [c, v[i] ?? ''])));
 }
+
+const LINK_REPO = String.raw`(?:https?:\/\/)?(?:www\.)?github\.com\/[\w.-]+\/[\w.-]+`;
+
+/**
+ * Aluno, repositório e resultado declarados no texto do PDF da bancada.
+ * Ordem: linha do equipes.csv impressa no fim do PDF; campo "Repositório" da identificação;
+ * primeiro link de repositório do texto. Só o ".git" final é retirado (nome terminado em "." é válido).
+ */
+export function lerEntrega(texto) {
+  const placar = texto.match(/(\d+) de (\d+) aprovados/);
+  const base = {
+    declarado: placar ? `${placar[1]}/${placar[2]}` : '',
+    executadoEm: (texto.match(/Executado em\s*([\d/]+,\s*[\d:]+)/) || [])[1] || '',
+  };
+  if (!texto.trim()) return { equipe: '', repositorio: '', ref: 'etapa-final', ...base, erro: 'PDF só imagem, sem texto: ler o repositório à mão' };
+  const sem = (url) => url.replace(/\.git$/, '').replace(/^(?:https?:\/\/)?(?:www\.)?(?=github\.com)/, 'https://');
+  const linha = texto.match(new RegExp(`([^\\n;]+);(${LINK_REPO});([\\w./-]+?)(?=Gerado|\\s|$)`));
+  if (linha) return { equipe: linha[1].trim(), repositorio: sem(linha[2]), ref: linha[3], ...base };
+  const rotulo = texto.match(new RegExp(`Reposit[óo]rio:?\\s*(${LINK_REPO})`));
+  const solto = [...texto.matchAll(new RegExp(LINK_REPO, 'g'))].map((m) => m[0]).find((u) => !/github\.com\/usuario\/repo\b/.test(u));
+  const aluno = (texto.match(/Aluno\s*\/\s*equipe:?\s*([^\n]+)/) || [])[1];
+  return { equipe: aluno ? aluno.trim() : '', repositorio: sem(rotulo ? rotulo[1] : solto || ''), ref: 'etapa-final', ...base };
+}
+
+/**
+ * Conteúdo de resultados.csv sem as linhas das equipes que serão avaliadas de novo,
+ * para uma nova rodada não apagar o resultado das outras. '' quando só sobraria o cabeçalho.
+ */
+export function manterOutrasEquipes(texto, nomes) {
+  if (!texto) return '';
+  const [cab, ...linhas] = texto.split(/\r?\n/).filter(Boolean);
+  const fora = new Set(nomes);
+  const equipe = (l) => (l.match(/^"((?:[^"]|"")*)"/) || l.match(/^([^;]*)/))[1].replace(/""/g, '"');
+  const mantidas = linhas.filter((l) => !fora.has(equipe(l)));
+  return mantidas.length ? `${[cab, ...mantidas].join('\n')}\n` : '';
+}

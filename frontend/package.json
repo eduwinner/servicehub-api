@@ -10,7 +10,8 @@
     "aovivo": "playwright test --project=aovivo",
     "relatorio": "playwright show-report",
     "avaliar": "node avaliar.mjs equipes.csv",
-    "corrigir": "node corrigir.mjs"
+    "corrigir": "node corrigir.mjs",
+    "unit": "node --test avaliacao-comum.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.61.1",

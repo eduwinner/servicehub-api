@@ -61,14 +61,14 @@ npm run corrigir -- "C:\caminho\da\pasta-dos-pdfs"
 
 O script:
 
-1. lê cada PDF e extrai o aluno, o link do repositório e o resultado que o aluno declarou;
+1. lê cada PDF e extrai o aluno, o link do repositório e o resultado que o aluno declarou. O link vem da linha `equipe;repositório;ref` do fim do PDF; se ela faltar, do campo "Repositório" ou do primeiro link do GitHub no texto, com ou sem `https://`. PDF só com imagem (print de tela) não tem texto e vai para a coluna `revisar`, para ler o link à mão;
 2. roda a avaliação em lote (seção seguinte) uma vez por repositório, mesmo que vários alunos da equipe tenham enviado PDF;
 3. compara os `.java` **linha a linha** com o projeto de referência (`../src`) e entre todas as equipes. Arquivos de mesmo nome com 90% ou mais de linhas iguais contam como cópia. Linhas curtas e genéricas, como `}`, `@Override` e `return x;`, ficam fora da conta;
 4. grava `avaliacao/correcao.csv`, uma linha por PDF, com o commit avaliado, o resultado declarado, a sua execução, a **nota sugerida** (nota máxima × passos aprovados na sua execução ÷ 15) e a coluna **revisar**.
 
 A coluna `revisar` aponta:
 
-- PDF sem link ou que não veio da bancada;
+- PDF sem link, só com imagem ou que não veio da bancada;
 - repositório que não subiu;
 - **divergência** entre o PDF do aluno e a sua execução;
 - **cópia da referência**;
@@ -104,7 +104,7 @@ Para cada equipe, o script:
 - espera o `GET /api/v1/info` responder, roda a bancada e derruba tudo, inclusive volumes.
 
 Os resultados ficam em `frontend/avaliacao/`:
-- `resultados.csv`: uma linha por equipe, com commit, aprovados, resumo, impressão digital e observações;
+- `resultados.csv`: uma linha por equipe, com commit, aprovados, resumo, impressão digital e observações; uma nova rodada substitui só as linhas das equipes da lista e mantém as demais, então dá para reavaliar uma equipe sem perder as outras;
 - uma pasta por equipe, com `relatorio-bancada.pdf`, `resultado.json`, os logs do compose e o relatório do Playwright.
 
 Opções:

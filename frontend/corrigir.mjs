@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
-import { arquivosParecidos, lerCsv, linhasJava, slug } from './avaliacao-comum.mjs';
+import { arquivosParecidos, lerCsv, lerEntrega, linhasJava, slug } from './avaliacao-comum.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const args = process.argv.slice(2);
@@ -43,19 +43,6 @@ async function textoDoPdf(arquivo) {
     texto += conteudo.items.map((it) => it.str + (it.hasEOL ? '\n' : '')).join('');
   }
   return texto;
-}
-
-function lerEntrega(texto) {
-  // a linha do equipes.csv que a bancada imprime no fim do PDF: equipe;https://github.com/u/r.git;etapa-final
-  const linha = texto.match(/([^\n;]+);(https:\/\/(?:www\.)?github\.com\/[\w.-]+\/[\w.-]+);([\w./-]+?)(?=Gerado|\s|$)/);
-  const placar = texto.match(/(\d+) de (\d+) aprovados/);
-  return {
-    equipe: linha ? linha[1].trim() : '',
-    repositorio: linha ? linha[2].replace(/\.git$/, '') : '',
-    ref: linha ? linha[3] : 'etapa-final',
-    declarado: placar ? `${placar[1]}/${placar[2]}` : '',
-    executadoEm: (texto.match(/Executado em\s*([\d/]+,\s*[\d:]+)/) || [])[1] || '',
-  };
 }
 
 const pdfs = readdirSync(pasta).filter((f) => f.toLowerCase().endsWith('.pdf')).sort();

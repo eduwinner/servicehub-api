@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, copyFileSyn
 import { dirname, join, resolve } from 'node:path';
 import { createServer } from 'node:net';
 import { fileURLToPath } from 'node:url';
-import { hashesJava, lerReferencia, slug } from './avaliacao-comum.mjs';
+import { hashesJava, lerReferencia, manterOutrasEquipes, slug } from './avaliacao-comum.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const args = process.argv.slice(2);
@@ -201,7 +201,9 @@ if (!(await portaLivre(porta))) {
 }
 mkdirSync(saida, { recursive: true });
 const planilha = join(saida, 'resultados.csv');
-rmSync(planilha, { force: true });
+// nova rodada substitui só as equipes desta lista; o resultado das outras continua na planilha
+const anteriores = manterOutrasEquipes(existsSync(planilha) ? readFileSync(planilha, 'utf8') : null, equipes.map((e) => e.equipe));
+if (anteriores) writeFileSync(planilha, anteriores); else rmSync(planilha, { force: true });
 console.log(`Avaliando ${equipes.length} equipe(s). Saída: ${saida}` +
   (referencia.size ? ` · impressão digital com ${referencia.size} arquivos da referência` : ' · sem impressão digital (rode --gerar-referencia)'));
 
