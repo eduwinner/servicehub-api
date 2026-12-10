@@ -343,7 +343,7 @@ public Conta buscar(@PathVariable Long id) {
 </div>
 <p>O DTO também protege na entrada. Se o controller aceitasse a entidade no corpo, o cliente poderia mandar <code>"role": "ADMIN"</code> ou <code>"active": true</code> e o ORM gravaria. Esse ataque se chama <strong>mass assignment</strong> (atribuição em massa). Com um DTO de entrada que simplesmente não tem esses campos, o problema não existe. Expor campos demais e aceitar campos demais são, juntos, o item API3 da lista OWASP de segurança de APIs, assunto da Semana 08.</p>
 <h3>Records como DTO</h3>
-<p style="text-align:left">O <code>record</code> do Java 21 é ótimo para DTO: é imutável, declara os campos numa linha e gera construtor, acessores, <code>equals</code>, <code>hashCode</code> e <code>toString</code>. O custo do DTO é o mapeamento entidade → DTO, que fica no service, dentro da transação (seção 6). Na criação, vale o contrato da Semana 02: <strong>201 Created</strong>, o DTO no corpo e o header <code>Location</code>, escrito <code>ResponseEntity.created(uri).body(dto)</code>.</p>
+<p style="text-align:left">O <code>record</code> do Java é ótimo para DTO: é imutável, declara os campos numa linha e gera construtor, acessores, <code>equals</code>, <code>hashCode</code> e <code>toString</code>. O custo do DTO é o mapeamento entidade → DTO, que fica no service, dentro da transação (seção 6). Na criação, vale o contrato da Semana 02: <strong>201 Created</strong>, o DTO no corpo e o header <code>Location</code>, escrito <code>ResponseEntity.created(uri).body(dto)</code>.</p>
 </section>
 
 <!-- 10 -->
@@ -466,7 +466,7 @@ public class ServiceOffering {
 
 <h3>O prompt desta semana</h3>
 <p>Ponto de partida: a <code>etapa-1</code> (com o <code>InfoController</code>) mais o primeiro passo da aula: starters de persistência no <code>pom.xml</code>, Postgres no Compose, <code>V1__Create_users_table.sql</code> e a entidade <code>User</code>.</p>
-<pre style="break-inside:auto">Contexto: API ServiceHub, Java 21, Spring Boot 4.1, pacote base
+<pre style="break-inside:auto">Contexto: API ServiceHub, Java 25, Spring Boot 4.1, pacote base
 com.servicehub; starters webmvc, data-jpa, flyway (+ flyway-database-
 postgresql), validation e actuator; PostgreSQL 16 no Compose em
 localhost:5433. Já existem V1__Create_users_table.sql e a entidade User.

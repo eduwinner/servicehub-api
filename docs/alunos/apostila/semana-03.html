@@ -108,7 +108,7 @@
 <ol>
   <li>explicar inversão de controle, o papel das anotações e como o Spring cria e injeta beans;</li>
   <li>organizar o código em pacotes e camadas, com a visibilidade mais restrita possível;</li>
-  <li>gerar um projeto Spring Boot 4 com Java 21, escolher os starters certos e externalizar a configuração;</li>
+  <li>gerar um projeto Spring Boot 4 com Java 25, escolher os starters certos e externalizar a configuração;</li>
   <li>trabalhar com Git e GitHub Flow: branch, commit no padrão Conventional Commits, pull request e tag;</li>
   <li>escrever o arquivo de contexto do projeto para a IA e um ADR no formato de Nygard.</li>
 </ol>
@@ -341,7 +341,7 @@ spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5433/servicehub}
 <tr><td>fix</td><td>Correção de bug</td><td><code>fix: 404 em vez de 500 para serviço inexistente</code></td></tr>
 <tr><td>test</td><td>Só testes</td><td><code>test: Testcontainers Postgres para os testes de contexto</code></td></tr>
 <tr><td>docs</td><td>Só documentação</td><td><code>docs: README, ADR-0001 e CLAUDE.md da fase 0</code></td></tr>
-<tr><td>chore</td><td>Build e configuração</td><td><code>chore: fixar Java 21</code></td></tr>
+<tr><td>chore</td><td>Build e configuração</td><td><code>chore: fixar Java 25</code></td></tr>
 </table>
 
 <h3>Versionamento semântico</h3>
@@ -363,7 +363,7 @@ spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5433/servicehub}
 <p>É um arquivo Markdown na raiz do projeto com o que um assistente precisa saber antes de mexer no código. O <code>CLAUDE.md</code> é lido pelo Claude Code ao abrir o projeto; o <code>AGENTS.md</code> é uma convenção aberta, lida por outros assistentes de código. A equipe escolhe um nome e mantém um só. O conteúdo deve ser curto, verdadeiro e atualizado a cada bloco; cada "pegadinha" nasce de um erro real:</p>
 <pre># ServiceHub API
 ## Stack
-Java 21 · Spring Boot 4.x · Maven Wrapper
+Java 25 · Spring Boot 4.x · Maven Wrapper
 ## Comandos
 mvnw.cmd clean install · mvnw.cmd spring-boot:run
 ## Convenções
@@ -463,7 +463,7 @@ ec38eae docs: README, ADR-0001 e CLAUDE.md da fase 0
 <h3>O prompt desta semana</h3>
 <p>Este prompt continua o da Semana 02: os documentos <code>docs/endpoints.md</code> e <code>docs/dominio.md</code> já estão no repositório.</p>
 <pre>Contexto: somos uma equipe construindo a API ServiceHub. Geramos o
-projeto no start.spring.io: Maven, Java 21, Spring Boot 4.x,
+projeto no start.spring.io: Maven, Java 25, Spring Boot 4.x,
 Group com.servicehub, Artifact servicehub-api, Package com.servicehub,
 dependências Spring Web, DevTools e Lombok. O CLAUDE.md na raiz tem
 stack, comandos e convenções. docs/endpoints.md e docs/dominio.md
@@ -483,7 +483,7 @@ Objetivo:
    decisões da equipe listadas abaixo. Não acrescente decisões.
 
 Restrições:
-- Spring Boot 4.x e Java 21; nada de Boot 2 ou 3, nem javax.*.
+- Spring Boot 4.x e Java 25; nada de Boot 2 ou 3, nem javax.*.
 - Recurso novo só com o spring-boot-starter-&lt;recurso&gt;; web é o
   spring-boot-starter-webmvc. Não adicione dependências agora.
 - Injeção pelo construtor; nada de @Autowired em campo.

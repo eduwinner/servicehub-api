@@ -27,7 +27,7 @@
 		<url/>
 	</scm>
 	<properties>
-		<java.version>21</java.version>
+		<java.version>25</java.version>
 		<!-- preenchido pelo JaCoCo (prepare-agent); vazio quando a cobertura é pulada -->
 		<argLine></argLine>
 	</properties>

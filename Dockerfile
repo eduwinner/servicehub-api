@@ -1,10 +1,10 @@
 # =====================================================================
-# ServiceHub API — imagem multi-stage (Aula 11, slide 24), Java 21
+# ServiceHub API — imagem multi-stage (Aula 11, slide 24), Java 25 LTS
 # Build:  docker build -t servicehub-api .
 # =====================================================================
 
 # ---------- Estágio 1: build (JDK + Maven) ----------
-FROM maven:3.9-eclipse-temurin-21 AS builder
+FROM maven:3.9-eclipse-temurin-25 AS builder
 WORKDIR /app
 
 # Dependências primeiro: esta camada fica em cache enquanto o pom.xml não mudar
@@ -17,7 +17,7 @@ COPY src ./src
 RUN mvn -B -q package -DskipTests -Djacoco.skip=true
 
 # ---------- Estágio 2: runtime (só JRE + JAR) ----------
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 
 # Usuário sem privilégios de root

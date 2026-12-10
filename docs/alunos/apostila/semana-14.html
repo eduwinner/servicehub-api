@@ -214,14 +214,14 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: maven
       - run: ./mvnw -B verify</pre>
 <table>
 <thead><tr><th style="width:16%">Pergunta</th><th style="width:34%">Onde está no arquivo</th><th>Resposta</th></tr></thead>
 <tr><td>Quando?</td><td><code>on:</code></td><td>A cada push na <code>main</code> e a cada pull request contra a <code>main</code>.</td></tr>
 <tr><td>Onde?</td><td><code>runs-on:</code></td><td>Numa máquina Linux limpa fornecida pelo GitHub (o <strong>runner</strong>), que já tem Docker.</td></tr>
-<tr><td>O quê?</td><td><code>steps:</code></td><td>Baixa o código, instala o Java 21 (distribuição Temurin, com cache das dependências Maven) e roda <code>./mvnw -B verify</code>, que compila e executa todos os testes. <code>-B</code> é o modo não interativo do Maven.</td></tr>
+<tr><td>O quê?</td><td><code>steps:</code></td><td>Baixa o código, instala o Java 25 (distribuição Temurin, com cache das dependências Maven) e roda <code>./mvnw -B verify</code>, que compila e executa todos os testes. <code>-B</code> é o modo não interativo do Maven.</td></tr>
 </table>
 <p>O resultado aparece no pull request como um <strong>check</strong>: verde se o comando terminou com sucesso, vermelho se algum teste falhou. A equipe pode configurar o repositório para não aceitar merge enquanto o check estiver vermelho.</p>
 <div class="warn"><div class="label">Um CI que nunca ficou vermelho não foi provado</div><p>Se o pipeline nunca falhou, você não sabe se ele roda os testes de verdade. Ele pode estar pulando testes (<code>-DskipTests</code>), rodando o comando errado ou ignorando o código de saída. A prova é quebrar um teste de propósito e ver o check ficar vermelho.</p></div>
@@ -366,7 +366,7 @@ Sunset: Wed, 30 Jun 2027 23:59:59 GMT</pre>
 <section id="s14">
 <h2>14. Aplicação no ServiceHub <a class="back" href="#conteudo">↑ conteúdo</a></h2>
 <h3>O pipeline do projeto</h3>
-<p>O arquivo <code>.github/workflows/ci.yml</code> do ServiceHub tem dois jobs. O primeiro, <code>build-test</code>, é o pipeline mínimo da seção 6 com nomes nos passos (por exemplo, <code>name: Java 21 (Temurin)</code>) e o upload dos relatórios de cobertura e de teste. O segundo só existe para provar a imagem. Trecho real, resumido:</p>
+<p>O arquivo <code>.github/workflows/ci.yml</code> do ServiceHub tem dois jobs. O primeiro, <code>build-test</code>, é o pipeline mínimo da seção 6 com nomes nos passos (por exemplo, <code>name: Java 25 (Temurin)</code>) e o upload dos relatórios de cobertura e de teste. O segundo só existe para provar a imagem. Trecho real, resumido:</p>
 <pre>  docker:
     name: Imagem Docker
     runs-on: ubuntu-latest
@@ -411,7 +411,7 @@ servicehub.jwt.secret=${JWT_SECRET:}</pre>
 <p>A IA vai escrever um arquivo pequeno, mas que decide se as mudanças futuras serão provadas. Um pipeline errado pode ficar verde por muito tempo porque não roda nada. Os quatro movimentos, aplicados ao CI:</p>
 <table>
 <thead><tr><th style="width:18%">Movimento</th><th>Nesta semana</th></tr></thead>
-<tr><td><strong>Especificar</strong></td><td>A cada push e pull request na <code>main</code>, o pipeline roda <code>./mvnw -B verify</code> com Java 21 e PostgreSQL real e falha se um teste falhar.</td></tr>
+<tr><td><strong>Especificar</strong></td><td>A cada push e pull request na <code>main</code>, o pipeline roda <code>./mvnw -B verify</code> com Java 25 e PostgreSQL real e falha se um teste falhar.</td></tr>
 <tr><td><strong>Gerar</strong></td><td>Peça o plano (gatilhos, máquina, passos) antes do YAML, e o YAML mínimo, sem jobs extras.</td></tr>
 <tr><td><strong>Revisar</strong></td><td>Versões das actions, gatilhos, nenhum segredo no arquivo, nada de H2 nem de <code>-DskipTests</code> para "acelerar".</td></tr>
 <tr><td><strong>Provar</strong></td><td>Quebre um teste de propósito num branch e abra um PR: o check tem de ficar vermelho. Corrija e veja voltar ao verde.</td></tr>
@@ -425,7 +425,7 @@ servicehub.jwt.secret=${JWT_SECRET:}</pre>
 
 <h3>O prompt desta semana</h3>
 <p>Continue de onde a Semana 12 parou (Dockerfile e Compose funcionando). Cole no assistente e ajuste ao seu repositório, se algo for diferente:</p>
-<pre style="break-inside:auto">Contexto: somos uma equipe construindo a API ServiceHub em Java 21 e
+<pre style="break-inside:auto">Contexto: somos uma equipe construindo a API ServiceHub em Java 25 e
 Spring Boot 4.1, com Maven Wrapper (mvnw na raiz), PostgreSQL 16,
 migrações Flyway e testes de integração com Testcontainers 2
 (postgres:16-alpine). O repositório está no GitHub, branch main.
@@ -439,7 +439,7 @@ Restrições:
 - Arquivo único: .github/workflows/ci.yml, com um único job.
 - Runner ubuntu-latest (já tem Docker, que o Testcontainers usa).
 - Usar exatamente actions/checkout@v5 e actions/setup-java@v5 com
-  distribution: temurin, java-version: '21' e cache: maven.
+  distribution: temurin, java-version: '25' e cache: maven.
 - O único comando de build é: ./mvnw -B verify
 - NÃO usar H2 nem trocar o banco dos testes; NÃO usar -DskipTests,
   -Dmaven.test.failure.ignore nem continue-on-error.

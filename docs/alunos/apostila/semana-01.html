@@ -240,8 +240,8 @@
 </figure>
 <p>Para APIs, a JVM importa por três motivos. A aplicação fica mais rápida depois de alguns minutos de uso, quando o JIT já otimizou os trechos quentes. O coletor de lixo pode causar pequenas pausas. E a memória disponível para a JVM precisa combinar com o limite do container, tema da Semana 11.</p>
 
-<h3>Java 21</h3>
-<p>Usamos o <strong>Java 21</strong>, uma versão LTS (<em>long-term support</em>, suporte de longo prazo). Dele vêm recursos que aparecem no projeto, como os <code>record</code> (classes imutáveis de dados, ótimas para DTOs) e o <code>switch</code> com padrões.</p>
+<h3>Java 25</h3>
+<p>Usamos o <strong>Java 25</strong>, uma versão LTS (<em>long-term support</em>, suporte de longo prazo). Recursos usados no projeto incluem <code>record</code> (classes imutáveis de dados, ótimas para DTOs) e <code>switch</code> com padrões.</p>
 
 <h3>Maven</h3>
 <p>O <strong>Maven</strong> gerencia o build. O arquivo <code>pom.xml</code> declara o projeto e suas dependências por <strong>coordenadas</strong>: <code>groupId</code>, <code>artifactId</code> e <code>version</code>. O Maven baixa as bibliotecas, compila, roda os testes e empacota o <code>.jar</code>, seguindo um ciclo de vida de fases (<code>compile</code>, <code>test</code>, <code>package</code>, <code>verify</code>, <code>install</code>). O <strong>Maven Wrapper</strong> (<code>mvnw</code> e <code>mvnw.cmd</code>) garante que toda a equipe use a mesma versão do Maven sem instalá-lo.</p>
@@ -401,13 +401,13 @@ PUT  /UpdateServiceData</pre></div>
 <h3>Prompt fraco e prompt bom</h3>
 <div class="grid2">
 <div class="card bad"><h3 class="ch">Fraco</h3><pre>me explica o que é REST</pre><p>A resposta vem genérica, pode misturar conceitos e não se conecta ao que você está construindo.</p></div>
-<div class="card good"><h3 class="ch">Bom</h3><pre>Estou estudando APIs REST para um projeto em Java 21 e Spring Boot 4. Explique as seis restrições de Fielding, uma por vez, com um exemplo de API de agendamento de serviços. Depois me faça 3 perguntas para eu verificar se entendi. Não use exemplos com SOAP.</pre><p>Dá contexto, delimita o assunto, pede exemplo concreto e transforma a IA em tutora, não em resposta pronta.</p></div>
+<div class="card good"><h3 class="ch">Bom</h3><pre>Estou estudando APIs REST para um projeto em Java 25 e Spring Boot 4. Explique as seis restrições de Fielding, uma por vez, com um exemplo de API de agendamento de serviços. Depois me faça 3 perguntas para eu verificar se entendi. Não use exemplos com SOAP.</pre><p>Dá contexto, delimita o assunto, pede exemplo concreto e transforma a IA em tutora, não em resposta pronta.</p></div>
 </div>
 
 <h3>O prompt desta semana</h3>
 <p>A entrega da semana é o repositório com um README que explica o problema do ServiceHub com as palavras da equipe. Use a IA como revisora, não como autora:</p>
 <pre>Contexto: somos uma equipe de Engenharia de Software construindo
-a API ServiceHub (Java 21, Spring Boot 4, PostgreSQL). O domínio:
+a API ServiceHub (Java 25, Spring Boot 4, PostgreSQL). O domínio:
 clientes contratam serviços de prestadores; a ordem passa por
 PENDING, ACCEPTED, IN_PROGRESS e COMPLETED; o cliente avalia.
 
@@ -430,7 +430,7 @@ Rascunho:
 <h3>Checklist de revisão</h3>
 <ul class="checklist">
   <li>Cada afirmação técnica da resposta bate com esta apostila ou com a documentação oficial?</li>
-  <li>As versões citadas são Java 21 e Spring Boot 4?</li>
+  <li>As versões citadas são Java 25 e Spring Boot 4?</li>
   <li>O README continua escrito com as palavras da equipe?</li>
   <li>Os papéis CLIENT, PROVIDER e ADMIN estão descritos sem contradição?</li>
 </ul>

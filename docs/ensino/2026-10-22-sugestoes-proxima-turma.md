@@ -81,7 +81,7 @@ A Aula 16 pede "Integração Front-End" na demo, mas nenhuma aula entrega um cli
 | Aula 9 slide 12 | API do `jjwt` 0.11 (`setClaims`, `signWith(key, SignatureAlgorithm)`) está depreciada no 0.12; e o Spring Security já traz JWT nativo (`oauth2-resource-server`) que dispensa o filtro manual | Escolher um caminho e atualizar o código; a implementação de referência usa o nativo e documenta a equivalência |
 | Aula 10 slide 14 | `@MockBean` foi removido no Boot 4; usar `@MockitoBean` | Atualizar |
 | Aula 10 slide 16 | `@AutoConfigureTestDatabase` troca o datasource por embutido e quebra as migrações Postgres | Trocar por Testcontainers + `@ServiceConnection` |
-| Aula 11 slides 10–24 | JDK 17 nas imagens; o projeto pede 21 | Atualizar para `eclipse-temurin:21-jre-alpine` |
+| Aula 11 slides 10–24 | JDK 17 nas imagens; o projeto pede 25 | Atualizar para `eclipse-temurin:25-jre-alpine` |
 | Aula 12 slide 5 | `version: '3.9'` é obsoleto no Compose v2 | Remover a chave |
 | Aula 12 slide 13 | Usa `${DB_HOST}` no `application.properties` sem default; local, sem `.env`, a app não sobe | Mostrar `${DB_HOST:localhost}` |
 | Aula 14 slide 6 | `actions/checkout@v3` e `setup-java@v3`; usar `@v5` (como no ci.yml) | Atualizar |
@@ -112,7 +112,7 @@ A Aula 16 pede "Integração Front-End" na demo, mas nenhuma aula entrega um cli
 | 8 | Spring Security + validação + BCrypt (igual) |
 | 9 | JWT (nativo do Spring Security) + roles + BOLA. GraphQL/gRPC vira optativa da Nota Livre |
 | 10 | Testes com Testcontainers; pirâmide completa; JaCoCo |
-| 11 | Docker I (igual, JDK 21, healthcheck) |
+| 11 | Docker I (igual, JDK 25, healthcheck) |
 | 12 | Docker II (igual, `.env`, perfis, `service_healthy`) |
 | 13 | 2ª V.A. |
 | 14 | CI/CD + versionamento + deploy (Railway/Render) |

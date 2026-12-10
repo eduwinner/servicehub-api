@@ -40,3 +40,6 @@ docs/ensino/slides-extrato/
 
 # gabaritos do professor (repositorio publico)
 docs/ensino/gabaritos/
+
+# cache de sessão do detector de design (impeccable)
+.impeccable/hook.cache.json

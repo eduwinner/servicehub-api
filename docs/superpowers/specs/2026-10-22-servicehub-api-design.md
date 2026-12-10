@@ -26,7 +26,7 @@ Por isso o projeto tem dois produtos:
 - Implementar o domínio completo da Aula 4: `users`, `services`, `service_requests` (ordens de serviço) e `reviews`, incluindo a **máquina de estados** da ordem de serviço, que é a regra de negócio central e hoje não existe no código.
 - Ser um exemplo de **API nível 2 de Richardson bem feita**: substantivos no plural, verbos HTTP corretos, status codes semânticos, erros padronizados, paginação, versionamento por path.
 - Passar nos próprios critérios de aceite da banca (Aula 16): `docker compose up` sobe tudo, dados persistem, Swagger completo, pipeline verde.
-- Ser **reproduzível na máquina de um aluno** com JDK 21, Maven Wrapper e Docker Desktop.
+- Ser **reproduzível na máquina de um aluno** com JDK 25 LTS, Maven Wrapper e Docker Desktop.
 
 ### Não-objetivos (fora de escopo desta versão)
 
@@ -79,7 +79,7 @@ Tudo nesta seção é **decisão minha (Claude)**, tomada para ficar fiel aos sl
 
 ### 5.1 Stack e versões
 
-- **Java 21 LTS** (⚠️ hoje o `pom.xml` diz 25). Os slides dizem "Java 17 ou 21"; 21 é o LTS que os alunos têm mais chance de ter instalado, e o JDK 25 local compila para `--release 21` sem problema. Imagem de runtime: `eclipse-temurin:21-jre-alpine`.
+- **Java 25 LTS**. O runtime e o alvo de compilação usam Java 25. Imagem de runtime: `eclipse-temurin:25-jre-alpine`.
 - **Spring Boot 4.1.1** (manter). Starters: `spring-boot-starter-webmvc`, `-data-jpa`, `-flyway`, `-validation`, `-security`, `-oauth2-resource-server`, `-actuator`; testes: `spring-boot-starter-test`, `-webmvc-test`, `-data-jpa-test`, `spring-boot-testcontainers`, `org.testcontainers:postgresql`, `spring-security-test`. O construtor deve conferir os nomes exatos contra o BOM 4.1.1 antes de assumir.
 - **Springdoc 3.0.x** (manter).
 - **Micrometer Prometheus registry** (`micrometer-registry-prometheus`).
@@ -234,7 +234,7 @@ Pirâmide da Aula 10, com Postgres real:
 
 ### 5.10 Docker e Compose
 
-- **Dockerfile multi-stage** (Aula 11, slide 24): estágio `builder` `maven:3.9-eclipse-temurin-21` com cache de dependências (`COPY pom.xml` + `dependency:go-offline`, depois `COPY src`), `mvn package -DskipTests`; estágio final `eclipse-temurin:21-jre-alpine`, usuário não-root `spring`, `COPY --from=builder`, `EXPOSE 8080`, `ENTRYPOINT` com `-XX:MaxRAMPercentage=75.0`, `HEALTHCHECK` chamando `/actuator/health` com `wget`.
+- **Dockerfile multi-stage** (Aula 11, slide 24): estágio `builder` `maven:3.9-eclipse-temurin-25` com cache de dependências (`COPY pom.xml` + `dependency:go-offline`, depois `COPY src`), `mvn package -DskipTests`; estágio final `eclipse-temurin:25-jre-alpine`, usuário não-root `spring`, `COPY --from=builder`, `EXPOSE 8080`, `ENTRYPOINT` com `-XX:MaxRAMPercentage=75.0`, `HEALTHCHECK` chamando `/actuator/health` com `wget`.
 - Testes **não** rodam dentro do `docker build` (precisariam de Docker-in-Docker); rodam no `mvnw verify` e no CI. ADR registra o porquê.
 - `.dockerignore` com `target/`, `.git/`, `docs/`, `.env`.
 - **`docker-compose.yml`** (sem `version:`): `postgres` (`postgres:16-alpine`, `healthcheck` com `pg_isready`, volume `postgres_data`, `env_file: .env`), `api` (`build: .`, `depends_on: postgres: condition: service_healthy`, `env_file`, `restart: unless-stopped`, porta `8090:8080`), `pgadmin` sob `profiles: ["tools"]` (não sobe por padrão). Rede `servicehub-net`.

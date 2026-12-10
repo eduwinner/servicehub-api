@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-ServiceHub API — Spring Boot 4.1.1 / Java 21 LTS REST backend, built with Maven. Reference implementation for the PBL course "Desenvolvimento de API Back-End" (UniEVANGÉLICA). Git remote: `https://github.com/eduwinner/servicehub-api.git`, branch `main`, one annotated tag per phase (`fase-0-baseline`, `fase-1-contrato-qualidade`, …).
+ServiceHub API — Spring Boot 4.1.1 / Java 25 LTS REST backend, built with Maven. Reference implementation for the PBL course "Desenvolvimento de API Back-End" (UniEVANGÉLICA). Git remote: `https://github.com/eduwinner/servicehub-api.git`, branch `main`, one annotated tag per phase (`fase-0-baseline`, `fase-1-contrato-qualidade`, …).
 
 Key documents — read before changing behavior:
 
@@ -35,7 +35,7 @@ docker compose --profile tools up -d               # + pgAdmin 127.0.0.1:8091, d
 docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d   # dev profile + debug 5005
 ```
 
-- Multi-stage Dockerfile (maven:3.9-temurin-21 → temurin:21-jre-alpine), non-root user, TZ America/Sao_Paulo, HEALTHCHECK on /actuator/health. No `mvnw package` needed before building.
+- Multi-stage Dockerfile (maven:3.9-temurin-25 → temurin:25-jre-alpine), non-root user, TZ America/Sao_Paulo, HEALTHCHECK on /actuator/health. No `mvnw package` needed before building.
 - Compose reads optional `.env`; every variable has a dev default (`JWT_SECRET`, admin `admin@servicehub.com`/`Admin123`, `API_PORT`, `DB_PORT`). `SPRING_PROFILES_ACTIVE=prod` → JSON (ECS) logs via `application-prod.properties`.
 - On the professor's machine port 8090 is used by another project and stale containers `servicehub-db`/`servicehub-api` (Postgres 15, old volume `servicehub-api_postgres_data`) exist: do not delete them without asking; verify with `API_PORT`/`DB_PORT` overrides, a `-p` project name and a container_name override file.
 

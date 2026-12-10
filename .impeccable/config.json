@@ -1,0 +1,134 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-01.html"
+        ],
+        "createdAt": "2026-10-23T16:01:02.016Z",
+        "reason": "Claude: título de capa de apostila impressa em A4, não é hero de página web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-04.html"
+        ],
+        "createdAt": "2026-10-23T21:25:50.677Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-06.html"
+        ],
+        "createdAt": "2026-10-23T21:25:51.015Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-08.html"
+        ],
+        "createdAt": "2026-10-23T21:28:31.793Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-14.html"
+        ],
+        "createdAt": "2026-10-23T21:28:32.249Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-15.html"
+        ],
+        "createdAt": "2026-10-23T21:28:32.749Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-16.html"
+        ],
+        "createdAt": "2026-10-23T21:28:34.446Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-09.html"
+        ],
+        "createdAt": "2026-10-23T21:28:59.864Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-10.html"
+        ],
+        "createdAt": "2026-10-23T21:29:00.159Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-02.html"
+        ],
+        "createdAt": "2026-10-23T21:29:32.785Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-03.html"
+        ],
+        "createdAt": "2026-10-23T21:29:34.262Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-11.html"
+        ],
+        "createdAt": "2026-10-23T21:29:53.321Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-12.html"
+        ],
+        "createdAt": "2026-10-23T21:29:53.850Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/alunos/apostila/semana-05.html"
+        ],
+        "createdAt": "2026-10-23T21:29:54.355Z",
+        "reason": "Claude: título de capa de apostila impressa em A4 (mesmo caso da semana-01), não é hero web"
+      }
+    ]
+  }
+}

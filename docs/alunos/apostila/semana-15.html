@@ -376,7 +376,7 @@ logging.level.org.hibernate.SQL=WARN</pre>
 <p><code>ProtectedRoutesIntegrationTest</code> percorre todas as rotas protegidas e exige 401 sem token: se alguém criar uma rota e esquecer a segurança, o build falha. É uma função de aptidão de segurança. As decisões do projeto estão em <code>docs/adr/</code>, no formato de Nygard:</p>
 <table>
 <thead><tr><th style="width:10%">ADR</th><th style="width:42%">Decisão</th><th>Por que importa</th></tr></thead>
-<tr><td>0001</td><td>Stack e versões</td><td>Spring Boot 4 e Java 21 fixados por escrito.</td></tr>
+<tr><td>0001</td><td>Stack e versões</td><td>Spring Boot 4 e Java 25 fixados por escrito.</td></tr>
 <tr><td>0002</td><td>Exclusão lógica de usuários e serviços</td><td>Apagar não leva junto o histórico de terceiros.</td></tr>
 <tr><td>0003</td><td>JWT nativo do Spring Security</td><td>Sem filtro de token escrito à mão.</td></tr>
 <tr><td>0004</td><td>ProblemDetail (RFC 9457)</td><td>Um único formato de erro em toda a API.</td></tr>
@@ -407,7 +407,7 @@ logging.level.org.hibernate.SQL=WARN</pre>
 
 <h3>O prompt desta semana</h3>
 <p>Continue de onde a Semana 14 parou (CI verde a cada push e PR). Cole no assistente e ajuste ao seu repositório, se algo for diferente:</p>
-<pre style="break-inside:auto">Contexto: API ServiceHub em Java 21 e Spring Boot 4.1, com Spring
+<pre style="break-inside:auto">Contexto: API ServiceHub em Java 25 e Spring Boot 4.1, com Spring
 Security 7 (JWT, papéis CLIENT, PROVIDER e ADMIN), PostgreSQL 16 e
 testes de integração com Testcontainers. A ordem de serviço muda de
 estado em ServiceRequestService (PENDING, ACCEPTED, IN_PROGRESS,

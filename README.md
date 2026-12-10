@@ -8,7 +8,7 @@ O projeto evolui em fases, uma por bloco de aulas, e cada fase tem uma tag git. 
 
 ## Pré-requisitos
 
-- JDK 21
+- JDK 25 LTS
 - Docker Desktop (rodando)
 - Git
 
